@@ -138,10 +138,24 @@ export function Footer({ newsletter = true, lang = DEFAULT_LANG }: { newsletter?
 
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 py-6 pr-20 pl-4 text-xs max-md:py-4 max-md:pr-4 sm:flex-row sm:items-center sm:justify-between sm:pr-24 sm:pl-6 xl:pr-6">
-          <p>
-            © {year} WebTano · webtano.com
-            <CookieSettingsLink className="ms-3 underline-offset-2 hover:text-white hover:underline" />
-          </p>
+          <div className="flex flex-col gap-1.5">
+            <p>
+              © {year} WebTano · webtano.com
+              <CookieSettingsLink className="ms-3 underline-offset-2 hover:text-white hover:underline" />
+            </p>
+            {/* Owner's signature, a quiet link to his personal site. */}
+            <p className="text-white/45">
+              {t('Made by', 'Napravio')}{' '}
+              <a
+                href="https://stojanpetkovic.com"
+                target="_blank"
+                rel="noopener"
+                className="text-white/65 underline-offset-2 transition hover:text-white hover:underline"
+              >
+                Stojan Petković · stojanpetkovic.com
+              </a>
+            </p>
+          </div>
           <p className="max-md:hidden">
             {t('Websites, SEO and Google Ads for small and local businesses, with every result measured.', 'Izrada sajtova, SEO i Google oglašavanje za male i lokalne firme, sa merljivim rezultatima.')}
           </p>
