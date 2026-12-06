@@ -17,7 +17,8 @@ export const metadata: Metadata = {
 export default async function AdminRootLayout({ children }: { children: React.ReactNode }) {
   const lang = await getAdminLang();
   return (
-    <html lang={HTML_LANG[lang]} className={`${sans.variable} ${mono.variable}`}>
+    // Browser extensions such as TransOver add attributes to <html> before hydration.
+    <html lang={HTML_LANG[lang]} className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <LangProvider lang={lang}>{children}</LangProvider>
       </body>
