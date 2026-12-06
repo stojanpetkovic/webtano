@@ -22,8 +22,8 @@ const NOTICES: Record<string, { tone: 'ok' | 'err'; en: string; sr: string }> = 
   },
   'performance-report': {
     tone: 'err',
-    en: 'This is the normal Performance report (it has clicks). Upload the "Search generative AI features" export.',
-    sr: 'Ovo je običan Performance izveštaj (ima klikove). Ubaci izvoz „Search generative AI features”.',
+    en: 'The file cannot be identified as an AI report. Upload the original "Search generative AI features" export and keep its original filename.',
+    sr: 'Fajl nije prepoznat kao AI izveštaj. Ubaci originalni izvoz „Search generative AI features” i zadrži originalni naziv fajla.',
   },
   unreadable: { tone: 'err', en: 'The file could not be read.', sr: 'Fajl ne može da se pročita.' },
   db: {

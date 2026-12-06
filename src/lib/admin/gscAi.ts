@@ -151,7 +151,7 @@ function pairs(table: Table | undefined, limit: number): [string, number][] {
 
 export class GscAiError extends Error {}
 
-export function parseGscAiExport(bytes: Uint8Array): GscAiReport {
+export function parseGscAiExport(bytes: Uint8Array, fileName = ''): GscAiReport {
   let files: Record<string, Uint8Array>;
   try {
     files = unzipSync(bytes);
@@ -163,9 +163,14 @@ export function parseGscAiExport(bytes: Uint8Array): GscAiReport {
   if (!chart?.length) throw new GscAiError('no-chart');
 
   const header = chart[0].map((h) => h.trim().toLowerCase());
-  // The normal Performance report also has a Chart sheet, with clicks. Its
-  // impressions are all of Google search, not the AI features, so refuse it.
-  if (header.some((h) => h === 'clicks' || h === 'klikovi')) throw new GscAiError('performance-report');
+  // AI exports can include Clicks and CTR too. Google's export filename
+  // identifies that report; its Filters sheet may only say "Web (text-based)".
+  // Do not accept an ambiguous clicks report as AI data based on columns alone.
+  const aiExport = /performance[\s_-]+on[\s_-]+search[\s_-]+generative[\s_-]+ai[\s_-]+features/i.test(fileName)
+    || (tables.get('filters') ?? []).some((row) =>
+      row.some((cell) => /search generative ai features/i.test(cell)),
+    );
+  if (!aiExport && header.some((h) => h === 'clicks' || h === 'klikovi')) throw new GscAiError('performance-report');
   const dateCol = header.findIndex((h) => h === 'date' || h === 'datum');
   const impCol = header.findIndex((h) => h === 'impressions' || h === 'prikazi');
   if (dateCol < 0 || impCol < 0) throw new GscAiError('no-chart');
