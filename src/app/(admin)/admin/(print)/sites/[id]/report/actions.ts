@@ -29,7 +29,7 @@ export async function uploadAiReport(form: FormData) {
 
   let report;
   try {
-    report = parseGscAiExport(new Uint8Array(await file.arrayBuffer()));
+    report = parseGscAiExport(new Uint8Array(await file.arrayBuffer()), file.name);
   } catch (err) {
     back(form, siteId, err instanceof GscAiError ? err.message : 'unreadable');
   }
