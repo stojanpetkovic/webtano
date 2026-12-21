@@ -152,6 +152,20 @@ body {
 
 /* ---------- Hero ---------- */
 
+/* The homepage is one fixed screen: the footer and the phone tab bar spacer are left out,
+   and the page does not scroll where the screen is tall enough to hold it all. */
+body:has(.home-fixed) > footer,
+body:has(.home-fixed) .tab-spacer {
+  display: none;
+}
+@media (min-height: 620px) {
+  html:has(.home-fixed),
+  body:has(.home-fixed) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+
 .hero-canvas {
   transition: opacity 1.2s ease;
 }

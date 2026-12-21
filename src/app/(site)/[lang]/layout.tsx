@@ -128,7 +128,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <Footer newsletter={newsletter.footer} lang={lang} company={company} />
         {newsletter.popup && <NewsletterPopup />}
         {/* Keeps the end of the footer clear of the phone tab bar. */}
-        <div className="h-[calc(6rem+env(safe-area-inset-bottom))] md:hidden" aria-hidden />
+        <div className="tab-spacer h-[calc(6rem+env(safe-area-inset-bottom))] md:hidden" aria-hidden />
         <MobileTabBar />
         <BackToTop />
         {/* Our own collector: page views and call clicks on webtano.com land in the admin like any client site. */}
