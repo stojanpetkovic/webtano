@@ -9,10 +9,10 @@ export const site = {
   leadsSiteKey: '4efb22cf8b22fa845d7a39b243a17934',
   // The registered business behind webtano.com, as entered in the business register (APR).
   legalName: 'STOJAN PETKOVIĆ DIGITALNE TEHNOLOGIJE I TRGOVINA WEBTANO',
-  // Three pages: the one-page home, the dashboard and the contact page.
+  // Three pages: the one-page home, how it works (an example dashboard) and the contact page.
   nav: [
     { href: '/', label: { en: 'Home', sr: 'Početna' } },
-    { href: '/work', label: { en: 'Dashboard', sr: 'Dashboard' } },
+    { href: '/work', label: { en: 'How it works', sr: 'Kako to izgleda' } },
     { href: '/contact', label: { en: 'Contact', sr: 'Kontakt' } },
   ],
 };

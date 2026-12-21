@@ -8,6 +8,7 @@ import { useLang, useLocalePath, useT } from '@/components/i18n/LangProvider';
 import { site } from '@/content/site';
 import { localePath, splitPath, type Lang } from '@/lib/i18n';
 import { Logo } from './Logo';
+import { CookieSettingsLink } from './Tracking';
 
 const NAMES: Record<Lang, string> = { en: 'English', sr: 'Srpski' };
 
@@ -189,7 +190,7 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 flex gap-5 text-sm text-white/45">
+          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/45">
             <Link href={lp('/privacy')} onClick={() => setOpen(false)}>
               {t('Privacy', 'Privatnost')}
             </Link>
@@ -199,11 +200,15 @@ export function Header() {
             <Link href={lp('/blog')} onClick={() => setOpen(false)}>
               Blog
             </Link>
+            {/* The cookie choices open over the page, so the menu closes first. */}
+            <span onClickCapture={() => setOpen(false)}>
+              <CookieSettingsLink />
+            </span>
           </p>
         </nav>
         <div className={`flex items-center justify-between gap-4 px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] transition duration-700 ${open ? 'opacity-100' : 'opacity-0'}`}>
           <LanguageSwitch full onPick={() => setOpen(false)} />
-          <Link href={lp('/contact')} onClick={() => setOpen(false)} className="rounded-full bg-accent px-5 py-3 text-sm font-semibold text-ink-950">
+          <Link href={lp('/contact')} onClick={() => setOpen(false)} className="rounded-full bg-accent px-5 py-3 text-sm font-semibold whitespace-nowrap text-ink-950 max-[380px]:px-4">
             {t('Start a project', 'Započnimo projekat')}
           </Link>
         </div>
