@@ -158,6 +158,12 @@ body:has(.home-fixed) > footer,
 body:has(.home-fixed) .tab-spacer {
   display: none;
 }
+/* Low laptop screens: the eyebrow goes, so the headline and buttons keep their room. */
+@media (min-width: 768px) and (max-height: 700px) {
+  .hero-eyebrow {
+    display: none;
+  }
+}
 @media (min-height: 620px) {
   html:has(.home-fixed),
   body:has(.home-fixed) {

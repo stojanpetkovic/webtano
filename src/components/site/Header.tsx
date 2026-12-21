@@ -189,6 +189,17 @@ export function Header() {
               </li>
             ))}
           </ul>
+          <p className="mt-6 flex gap-5 text-sm text-white/45">
+            <Link href={lp('/privacy')} onClick={() => setOpen(false)}>
+              {t('Privacy', 'Privatnost')}
+            </Link>
+            <Link href={lp('/terms')} onClick={() => setOpen(false)}>
+              {t('Terms', 'Uslovi')}
+            </Link>
+            <Link href={lp('/blog')} onClick={() => setOpen(false)}>
+              Blog
+            </Link>
+          </p>
         </nav>
         <div className={`flex items-center justify-between gap-4 px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] transition duration-700 ${open ? 'opacity-100' : 'opacity-0'}`}>
           <LanguageSwitch full onPick={() => setOpen(false)} />
