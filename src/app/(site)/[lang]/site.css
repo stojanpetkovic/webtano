@@ -569,6 +569,9 @@ body:has(.fixed-screen) .tab-spacer {
     animation-delay: 0.35s;
   }
   .js [data-stage="done"] .hero-copy > :nth-child(4) {
+    animation-delay: 0.35s;
+  }
+  .js [data-stage="done"] .hero-copy > :nth-child(5) {
     animation-delay: 0.55s;
   }
 }

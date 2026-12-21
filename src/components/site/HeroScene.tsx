@@ -221,10 +221,12 @@ export function HeroScene() {
         big.y = 0.1;
         // The headline block is laid out at the bottom; the mark takes the room above it.
         const copy = hero.querySelector<HTMLElement>('[data-hero-copy]');
-        const first = copy?.firstElementChild as HTMLElement | null;
+        // The first part of it that shows: the small label above the headline is hidden on phones.
+        const first = copy ? ([...copy.children] as HTMLElement[]).find((el) => el.offsetHeight > 0) : null;
         const room = copy && first ? Math.max(copy.offsetTop + first.offsetTop - canvas.offsetTop, h * 0.2) : h * 0.4;
-        rest.scale = Math.min((room * 0.62) / (2.4 * unit), (w * 0.62) / (3 * unit));
-        rest.y = 1 - (2 * room * 0.52) / h;
+        // After the entrance the mark stays the hero: about 62% of the width, centred above the words.
+        rest.scale = Math.min((room * 0.66) / (2.4 * unit), (w * 0.62) / (3 * unit));
+        rest.y = 1 - (2 * room * 0.5) / h;
       }
     };
     resize();
