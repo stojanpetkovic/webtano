@@ -23,8 +23,8 @@ export function TableOfContents({ items }: { items: { id: string; text: string }
 
   return (
     <nav aria-label={t('On this page', 'Na ovoj stranici')}>
-      <p className="font-mono text-[10px] tracking-[0.14em] text-zinc-500 uppercase">{t('On this page', 'Na ovoj stranici')}</p>
-      <ol className="mt-4 space-y-0.5 border-l border-zinc-200">
+      <p className="font-mono text-[10px] tracking-[0.14em] text-white/45 uppercase">{t('On this page', 'Na ovoj stranici')}</p>
+      <ol className="mt-4 space-y-0.5 border-l border-white/10">
         {items.map((i) => {
           const on = i.id === active;
           return (
@@ -33,7 +33,7 @@ export function TableOfContents({ items }: { items: { id: string; text: string }
                 href={`#${i.id}`}
                 aria-current={on ? 'location' : undefined}
                 className={`-ml-px block border-l-2 py-1.5 pl-4 text-sm leading-snug transition ${
-                  on ? 'border-accent font-medium text-ink-950' : 'border-transparent text-zinc-500 hover:border-zinc-300 hover:text-ink-950'
+                  on ? 'border-accent font-medium text-white' : 'border-transparent text-white/45 hover:border-white/10 hover:text-white'
                 }`}
               >
                 {i.text.replace(/^\d+\.\s*/, '')}

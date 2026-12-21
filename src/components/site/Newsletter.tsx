@@ -48,10 +48,10 @@ export function NewsletterForm({ source, dark = false, onDone }: { source: 'popu
 
   if (state.ok)
     return (
-      <p role="status" className={`flex items-start gap-2.5 text-sm leading-relaxed ${dark ? 'text-white/80' : 'text-zinc-700'}`}>
+      <p role="status" className={`flex items-start gap-2.5 text-sm leading-relaxed ${dark ? 'text-white/80' : 'text-white/70'}`}>
         <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
         <span>
-          <strong className={dark ? 'text-white' : 'text-ink-950'}>{t('Almost done.', 'Još samo korak.')}</strong>{' '}
+          <strong className={dark ? 'text-white' : 'text-white'}>{t('Almost done.', 'Još samo korak.')}</strong>{' '}
           {t('We sent you an email. Click the link inside to confirm your subscription.', 'Poslali smo vam email. Kliknite na link u njemu da potvrdite prijavu.')}
         </span>
       </p>
@@ -87,14 +87,14 @@ export function NewsletterForm({ source, dark = false, onDone }: { source: 'popu
           className={`min-h-12 w-full min-w-0 flex-1 rounded-full px-4 text-[16px] transition focus:outline-none ${
             dark
               ? 'bg-white/[0.06] text-white ring-1 ring-white/15 placeholder:text-white/40 focus:ring-2 focus:ring-accent'
-              : 'bg-[#f2f2f7] text-ink-950 ring-1 ring-transparent placeholder:text-zinc-400 focus:bg-white focus:ring-2 focus:ring-accent'
+              : 'bg-white/[0.06] text-white ring-1 ring-white/15 placeholder:text-white/40 focus:ring-2 focus:ring-accent'
           }`}
         />
         <button
           type="submit"
           disabled={pending}
           className={`inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition disabled:opacity-70 ${
-            dark ? 'bg-accent text-ink-975 hover:bg-white' : 'bg-ink-950 text-white hover:bg-ink-800'
+            'bg-accent text-ink-975 hover:bg-white'
           }`}
         >
           {pending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
@@ -107,7 +107,7 @@ export function NewsletterForm({ source, dark = false, onDone }: { source: 'popu
           {state.error}
         </p>
       )}
-      <p className={`mt-2.5 text-xs leading-relaxed ${dark ? 'text-white/45' : 'text-zinc-500'}`}>
+      <p className={`mt-2.5 text-xs leading-relaxed ${dark ? 'text-white/45' : 'text-white/45'}`}>
         {t('About one email a month. Unsubscribe in one click. See our', 'Otprilike jedan email mesečno. Odjava jednim klikom. Pogledajte naše')}{' '}
         <Link href={lp('/privacy#newsletter')} className="underline underline-offset-2">
           {t('privacy notice', 'obaveštenje o privatnosti')}
@@ -119,7 +119,7 @@ export function NewsletterForm({ source, dark = false, onDone }: { source: 'popu
 }
 
 // Pages where a popup would get in the way of what the visitor came to do.
-const QUIET = ['/thank-you', '/privacy', '/terms', '/newsletter', '/demo'];
+const QUIET = ['/thank-you', '/privacy', '/terms', '/newsletter', '/contact'];
 
 /**
  * The sign-up popup. It waits for real interest (time on the site, scrolling, or
@@ -200,13 +200,13 @@ export function NewsletterPopup() {
         aria-labelledby="nl-title"
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md bg-white text-ink-950 outline-none max-md:pointer-events-auto max-md:mx-3 max-md:mb-[calc(5.75rem+env(safe-area-inset-bottom))] max-md:rounded-[22px] max-md:p-5 max-md:shadow-[0_8px_30px_rgb(0_0_0/0.12)] max-md:ring-1 max-md:ring-black/5 md:overflow-hidden md:rounded-3xl md:shadow-float"
+        className="relative w-full max-w-md bg-ink-900 text-white ring-1 ring-white/10 outline-none max-md:pointer-events-auto max-md:mx-3 max-md:mb-[calc(5.75rem+env(safe-area-inset-bottom))] max-md:rounded-[22px] max-md:p-5 max-md:shadow-[0_8px_30px_rgb(0_0_0/0.12)]  md:overflow-hidden md:rounded-3xl md:shadow-float"
       >
         <button
           type="button"
           onClick={close}
           aria-label={t('Close', 'Zatvori')}
-          className="absolute end-3 top-3 z-10 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-100 hover:text-ink-950 md:text-white/70 md:hover:bg-white/10 md:hover:text-white"
+          className="absolute end-3 top-3 z-10 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-white/45 transition hover:bg-white/[0.06] hover:text-white md:text-white/70 md:hover:bg-white/10 md:hover:text-white"
         >
           <X className="h-4 w-4" aria-hidden />
         </button>
@@ -224,8 +224,8 @@ export function NewsletterPopup() {
           <h2 id="nl-title" className="pe-8 font-display text-lg font-bold tracking-tight md:text-2xl">
             {t('Get more customers from your website', 'Više kupaca preko vašeg sajta')}
           </h2>
-          <p className="mt-1 text-sm leading-relaxed text-zinc-600 md:hidden">{t('One short email a month. No spam.', 'Jedan kratak email mesečno. Bez spama.')}</p>
-          <p className="mt-2 text-[15px] leading-relaxed text-zinc-600 max-md:hidden">
+          <p className="mt-1 text-sm leading-relaxed text-white/60 md:hidden">{t('One short email a month. No spam.', 'Jedan kratak email mesečno. Bez spama.')}</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-white/60 max-md:hidden">
             {t(
               'One short email a month with practical tips on websites, SEO and Google Ads for small businesses. No spam.',
               'Jedan kratak email mesečno sa praktičnim savetima o sajtovima, SEO-u i Google oglašavanju za male firme. Bez spama.',

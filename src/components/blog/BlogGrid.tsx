@@ -26,11 +26,11 @@ export function BlogGrid({ categories, cards }: { categories: { name: Category; 
               aria-pressed={on}
               onClick={() => setActive(c.name)}
               className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium ring-1 transition duration-200 ${
-                on ? 'bg-ink-950 text-white ring-ink-950' : 'bg-white text-zinc-600 ring-zinc-200 hover:text-ink-950 hover:ring-zinc-300'
+                on ? 'bg-ink-950 text-white ring-ink-950' : 'bg-white/[0.03] text-white/60 ring-white/10 hover:text-white hover:ring-white/10'
               }`}
             >
               {c.name ? categoryLabel(lang, c.name) : t('All posts', 'Svi tekstovi')}
-              <span className={`font-mono text-[11px] ${on ? 'text-accent' : 'text-zinc-400'}`}>{c.count}</span>
+              <span className={`font-mono text-[11px] ${on ? 'text-accent' : 'text-white/35'}`}>{c.count}</span>
             </button>
           );
         })}

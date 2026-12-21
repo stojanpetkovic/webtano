@@ -6,6 +6,7 @@ import { BackToTop } from '@/components/site/BackToTop';
 import { Footer } from '@/components/site/Footer';
 import { MobileTabBar } from '@/components/site/MobileTabBar';
 import { RevealObserver } from '@/components/site/RevealObserver';
+import { Spotlight } from '@/components/site/Spotlight';
 import { Tracking } from '@/components/site/Tracking';
 import { NewsletterPopup } from '@/components/site/Newsletter';
 import { LangProvider } from '@/components/i18n/LangProvider';
@@ -78,10 +79,11 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         '@type': 'Organization',
         '@id': `${site.url}/#organization`,
         name: site.name,
+        legalName: company.legal_name.trim() || site.legalName,
         url: site.url,
         logo: { '@type': 'ImageObject', url: `${site.url}/brand/webtano-mark-512.png`, width: 512, height: 512 },
         description: description(lang),
-        areaServed: { '@type': 'Country', name: 'United States' },
+        areaServed: [{ '@type': 'Country', name: 'Serbia' }, { '@type': 'Country', name: 'United States' }],
         knowsAbout: ['Website design', 'Local SEO', 'Google Ads', 'Google Business Profile', 'Call tracking'],
         ...(company.email || company.phone
           ? { contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: company.email || undefined, telephone: company.phone || undefined, availableLanguage: ['English', 'Serbian'] } }
@@ -120,9 +122,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           }}
         />
         <RevealObserver />
+        <Spotlight />
         <Header />
         <main>{children}</main>
-        <Footer newsletter={newsletter.footer} lang={lang} />
+        <Footer newsletter={newsletter.footer} lang={lang} company={company} />
         {newsletter.popup && <NewsletterPopup />}
         {/* Keeps the end of the footer clear of the phone tab bar. */}
         <div className="h-[calc(6rem+env(safe-area-inset-bottom))] md:hidden" aria-hidden />

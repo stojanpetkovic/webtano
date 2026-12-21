@@ -43,7 +43,7 @@ export default async function ConfirmPage({ searchParams }: { searchParams: Prom
   return (
     <NewsletterCard tone="ask" title={tr('Confirm your subscription', 'Potvrdite prijavu')}>
       <p>
-        {tr('Subscribe', 'Prijaviti')} <strong className="text-ink-950">{row.email}</strong>{' '}
+        {tr('Subscribe', 'Prijaviti')} <strong className="text-white">{row.email}</strong>{' '}
         {tr('to the WebTano newsletter, about one email a month?', 'na WebTano newsletter, otprilike jedan email mesečno?')}
       </p>
       <form action={confirmSubscription}>

@@ -111,7 +111,7 @@ export default async function BlogPage() {
 
           <div className="mt-16 sm:mt-20">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-              <h2 className="font-display text-2xl font-bold tracking-tight text-ink-950 sm:text-3xl">{t('More guides', 'Još vodiča')}</h2>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">{t('More guides', 'Još vodiča')}</h2>
             </div>
             <BlogGrid categories={counts} cards={rest.map((p) => ({ category: p.category, node: <PostCard post={p} /> }))} />
           </div>
@@ -132,10 +132,10 @@ export default async function BlogPage() {
             </p>
           </div>
           <Link
-            href={lp('/#hero-form')}
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-ink-950 shadow-glow transition hover:-translate-y-px hover:bg-accent-dark"
+            href={lp('/contact')}
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-white shadow-glow transition hover:-translate-y-px hover:bg-accent-dark"
           >
-            {t('Get a free website audit', 'Zatražite besplatnu analizu')}
+            {t('Start a project', 'Započnimo projekat')}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </Link>
         </div>

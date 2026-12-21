@@ -12,13 +12,13 @@ export function Inline({ text, lang = DEFAULT_LANG }: { text: string; lang?: Lan
     if (m.index > last) out.push(text.slice(last, m.index));
     if (m[1]) {
       out.push(
-        <strong key={m.index} className="font-semibold text-ink-950">
+        <strong key={m.index} className="font-semibold text-white">
           {m[1]}
         </strong>,
       );
     } else {
       const href = m[3];
-      const cls = 'font-medium text-azure-700 underline decoration-azure-200 decoration-2 underline-offset-[3px] transition hover:decoration-azure-700';
+      const cls = 'font-medium text-accent underline decoration-accent/40 decoration-2 underline-offset-[3px] transition hover:decoration-accent';
       out.push(
         href.startsWith('/') ? (
           <Link key={m.index} href={localePath(lang, href)} className={cls}>

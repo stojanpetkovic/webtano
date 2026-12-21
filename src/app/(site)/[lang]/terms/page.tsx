@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { alternates, ogImage } from '@/lib/seo';
 import { appSettings } from '@/lib/admin/settings';
 import { getI18n } from '@/lib/i18n-site';
+import { site } from '@/content/site';
 import { Bullets, LegalPage, type LegalSection } from '@/components/site/Legal';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,18 +19,19 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const UPDATED = { en: '25 October 2026', sr: '25. oktobra 2026.' };
+const UPDATED = { en: '21 December 2026', sr: '21. decembra 2026.' };
 
 export default async function TermsPage() {
   const { lang, t, lp } = await getI18n();
   const { company } = await appSettings();
   const email = company.email.trim();
+  const legalName = company.legal_name.trim() || site.legalName;
   const contact = email ? (
-    <a href={`mailto:${email}`} className="font-medium text-ink-950 underline underline-offset-2">
+    <a href={`mailto:${email}`} className="font-medium text-white underline underline-offset-2">
       {email}
     </a>
   ) : (
-    <Link href={lp('/#hero-form')} className="font-medium text-ink-950 underline underline-offset-2">
+    <Link href={lp('/contact')} className="font-medium text-white underline underline-offset-2">
       {t('the contact form on this website', 'kontakt forma na ovom sajtu')}
     </Link>
   );
@@ -42,8 +44,8 @@ export default async function TermsPage() {
         <>
           <p>
             {t(
-              'These terms apply to your use of webtano.com and everything on it, including the free website audit, the demo report, the blog and the case studies (together, the “site”). The site is operated by WebTano (“WebTano”, “we”, “us”). By using the site you accept these terms. If you do not agree, please do not use it.',
-              'Ovi uslovi važe za korišćenje sajta webtano.com i svega na njemu, uključujući besplatnu analizu sajta, primer izveštaja, blog i studije slučaja (zajedno: „sajt”). Sajtom upravlja WebTano („WebTano”, „mi”). Korišćenjem sajta prihvatate ove uslove. Ako se ne slažete, molimo vas da ga ne koristite.',
+              `These terms apply to your use of webtano.com and everything on it, including the contact form, the blog and the projects (together, the “site”). The site is operated by ${legalName} (“WebTano”, “we”, “us”). By using the site you accept these terms. If you do not agree, please do not use it.`,
+              `Ovi uslovi važe za korišćenje sajta webtano.com i svega na njemu, uključujući kontakt formu, blog i projekte (zajedno: „sajt”). Sajtom upravlja ${legalName} („WebTano”, „mi”). Korišćenjem sajta prihvatate ove uslove. Ako se ne slažete, molimo vas da ga ne koristite.`,
             )}
           </p>
           <p>
@@ -223,7 +225,7 @@ export default async function TermsPage() {
       body: (
         <p>
           {t('How we handle personal data is described in our', 'Kako postupamo sa podacima o ličnosti opisano je u našem')}{' '}
-          <Link href={lp('/privacy')} className="font-medium text-ink-950 underline underline-offset-2">
+          <Link href={lp('/privacy')} className="font-medium text-white underline underline-offset-2">
             {t('privacy notice', 'obaveštenju o privatnosti')}
           </Link>
           {t(', which forms part of these terms.', ', koje je deo ovih uslova.')}

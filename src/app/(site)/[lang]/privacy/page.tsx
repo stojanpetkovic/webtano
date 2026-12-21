@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { alternates, ogImage } from '@/lib/seo';
 import { appSettings } from '@/lib/admin/settings';
 import { getI18n } from '@/lib/i18n-site';
+import { site } from '@/content/site';
 import { Bullets, LegalPage, Table, type LegalSection } from '@/components/site/Legal';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,19 +19,21 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const UPDATED = { en: '25 October 2026', sr: '25. oktobra 2026.' };
+const UPDATED = { en: '21 December 2026', sr: '21. decembra 2026.' };
 
 export default async function PrivacyPage() {
   const { lang, t, lp } = await getI18n();
   const { tracking, company } = await appSettings();
   const email = company.email.trim();
-  const strong = (text: string) => <strong className="text-ink-950">{text}</strong>;
+  const legalName = company.legal_name.trim() || site.legalName;
+  const ids = [company.reg_no && `${t('reg. no.', 'MB')} ${company.reg_no}`, company.tax_id && `${t('tax ID', 'PIB')} ${company.tax_id}`].filter(Boolean).join(', ');
+  const strong = (text: string) => <strong className="text-white">{text}</strong>;
   const contact = email ? (
-    <a href={`mailto:${email}`} className="font-medium text-ink-950 underline underline-offset-2">
+    <a href={`mailto:${email}`} className="font-medium text-white underline underline-offset-2">
       {email}
     </a>
   ) : (
-    <Link href={lp('/#hero-form')} className="font-medium text-ink-950 underline underline-offset-2">
+    <Link href={lp('/contact')} className="font-medium text-white underline underline-offset-2">
       {t('the contact form on this website', 'kontakt formu na ovom sajtu')}
     </Link>
   );
@@ -105,9 +108,11 @@ export default async function PrivacyPage() {
       body: (
         <>
           <p>
+            {t('The website webtano.com is run by', 'Sajtom webtano.com upravlja')} {strong(legalName)}
+            {ids && ` (${ids})`}
             {t(
-              'WebTano (“WebTano”, “we”, “us”) operates webtano.com and is the controller of the personal data described in this notice. For any privacy question or request, contact us at',
-              'WebTano („WebTano”, „mi”) upravlja sajtom webtano.com i rukovalac je podacima o ličnosti opisanim u ovom obaveštenju. Za svako pitanje ili zahtev u vezi sa privatnošću pišite nam na',
+              ' (“WebTano”, “we”, “us”), which is the controller of the personal data described in this notice. For any privacy question or request, contact us at',
+              ' („WebTano”, „mi”), koji je rukovalac podacima o ličnosti opisanim u ovom obaveštenju. Za svako pitanje ili zahtev u vezi sa privatnošću pišite nam na',
             )}{' '}
             {contact}.{' '}
             {t('We reply within one month at the latest, and usually much sooner.', 'Odgovaramo najkasnije u roku od mesec dana, a obično mnogo brže.')}
@@ -442,7 +447,7 @@ export default async function PrivacyPage() {
             'This notice explains what personal data WebTano collects through webtano.com, why, and what choices and rights you have. It is written to meet the EU and UK GDPR, the Serbian Law on Personal Data Protection and U.S. state privacy laws such as the CCPA/CPRA. See also our',
             'Ovo obaveštenje objašnjava koje podatke o ličnosti WebTano prikuplja preko sajta webtano.com, zašto, i koje izbore i prava imate. Napisano je u skladu sa GDPR-om EU i UK, Zakonom o zaštiti podataka o ličnosti Republike Srbije i zakonima o privatnosti američkih saveznih država kao što je CCPA/CPRA. Pogledajte i naše',
           )}{' '}
-          <Link href={lp('/terms')} className="font-medium text-ink-950 underline underline-offset-2">
+          <Link href={lp('/terms')} className="font-medium text-white underline underline-offset-2">
             {t('terms of use', 'uslove korišćenja')}
           </Link>
           .
