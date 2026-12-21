@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { alternates, ogImage } from '@/lib/seo';
 import { HeroScene } from '@/components/site/HeroScene';
+import { ToolLogos } from '@/components/site/ToolLogos';
 import { getI18n } from '@/lib/i18n-site';
 
 const primary =
@@ -72,6 +73,9 @@ export default async function HomePage() {
               <span className="max-md:hidden">{t('See how it works', 'Pogledajte kako to izgleda')}</span>
               <span className="md:hidden">{t('How it works', 'Kako to izgleda')}</span>
             </Link>
+          </div>
+          <div className="fade-in mt-[4svh] max-md:mt-5" style={{ '--d': '1.1s' } as React.CSSProperties}>
+            <ToolLogos t={t} />
           </div>
         </div>
 
