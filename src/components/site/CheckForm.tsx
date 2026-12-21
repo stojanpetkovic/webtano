@@ -2,41 +2,21 @@
 
 import { useActionState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { CheckCircle2, Loader2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { submitCheck, type CheckState } from '@/app/(site)/[lang]/actions';
 import { useLang, useLocalePath, useT } from '@/components/i18n/LangProvider';
 import { NAME_KEY } from '@/components/site/ThankYouName';
-import type { T } from '@/lib/i18n';
-
-const services = (t: T): { value: string; label: string; short?: string }[] => [
-  { value: 'new-website', label: t('A new website', 'Novi sajt'), short: t('New site', 'Novi sajt') },
-  { value: 'redesign', label: t('A redesign', 'Redizajn'), short: t('Redesign', 'Redizajn') },
-  { value: 'seo', label: t('Local SEO', 'Lokalni SEO') },
-  { value: 'ads', label: 'Google Ads' },
-  { value: 'other', label: t('Something else', 'Nešto drugo') },
-];
-
-const timelines = (t: T) => [
-  { value: 'asap', label: t('As soon as possible', 'Što pre') },
-  { value: '1-3-months', label: t('In 1 to 3 months', 'Za 1 do 3 meseca') },
-  { value: 'exploring', label: t('Just exploring', 'Samo se raspitujem') },
-];
 
 // Dark fields; on phones 17px text (so iOS never zooms in) and 52px tall.
 const input =
-  'mt-2 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder:text-white/30 transition hover:border-white/20 focus:border-accent focus:bg-white/[0.06] focus:ring-4 focus:ring-accent/15 focus:outline-none max-md:min-h-[52px] max-md:text-[17px] [&>option]:bg-ink-900';
+  'mt-2 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder:text-white/30 transition hover:border-white/20 focus:border-accent focus:bg-white/[0.06] focus:ring-4 focus:ring-accent/15 focus:outline-none max-md:min-h-[52px] max-md:text-[17px]';
 const label = 'text-sm font-medium text-white/80 max-md:text-[15px]';
-// Service chips: 44px touch targets on phones.
-const chip =
-  'inline-block rounded-full border border-white/15 px-4 py-2 text-sm text-white/70 transition hover:border-white/35 hover:text-white peer-checked:border-accent peer-checked:bg-accent peer-checked:text-ink-950 peer-checked:font-semibold peer-focus-visible:ring-2 peer-focus-visible:ring-accent/40 max-md:flex max-md:min-h-11 max-md:items-center max-md:text-[15px]';
-// The send button: a full width, 54px app button on phones.
-const submit = 'max-md:min-h-[54px] max-md:rounded-2xl max-md:text-[17px] max-md:shadow-none max-md:hover:translate-y-0';
 
+/** The contact form: a name, a way to reply, and the question. Nothing else. */
 export function CheckForm() {
   const lang = useLang();
   const t = useT();
   const lp = useLocalePath();
-  const SERVICES = services(t);
   const id = (name: string) => `contact-${name}`;
   const [state, action, pending] = useActionState<CheckState, FormData>(submitCheck, { ok: false });
   const utmRef = useRef<HTMLInputElement>(null);
@@ -74,60 +54,19 @@ export function CheckForm() {
 
   if (state.ok) {
     return (
-      <div
-        className="glass rounded-3xl p-8 text-center sm:p-10"
-        role="status"
-      >
+      <div className="glass rounded-3xl p-8 text-center sm:p-10" role="status">
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent/10 ring-8 ring-accent/5">
           <CheckCircle2 className="h-9 w-9 text-accent" aria-hidden />
         </span>
-        <h3 className="mt-4 font-display text-2xl text-white">{t('Thank you, your request is in', 'Hvala, zahtev je primljen')}</h3>
-        <p className="mt-3 text-white/60">
-          {t(
-            'We will review your website and your local competitors and reply within one business day with concrete next steps.',
-            'Pregledaćemo vaš sajt i lokalnu konkurenciju i u roku od jednog radnog dana javiti se sa konkretnim sledećim koracima.',
-          )}
-        </p>
+        <h3 className="mt-4 font-display text-2xl text-white">{t('Thank you, your question is in', 'Hvala, pitanje je stiglo')}</h3>
+        <p className="mt-3 text-white/60">{t('We reply within one business day.', 'Odgovaramo u roku od jednog radnog dana.')}</p>
       </div>
     );
   }
 
   return (
-    <form
-      action={action}
-      onSubmit={attachAttribution}
-      data-lead-ignore
-      className="glass rounded-3xl p-6 sm:p-9"
-    >
-      <fieldset>
-        <legend className={label}>
-          {t('What do you need?', 'Šta vam treba?')} <span className="font-normal text-white/40">{t('Pick all that apply.', 'Može i više odgovora.')}</span>
-        </legend>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {SERVICES.map((s, i) => (
-            <label key={s.value} className="cursor-pointer">
-              <input type="checkbox" name="service" value={s.value} defaultChecked={i === 0} className="peer sr-only" />
-              <span className={chip}>
-                {s.label}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor={id('website')} className={label}>
-            {t('Current website', 'Trenutni sajt')}
-          </label>
-          <input id={id('website')} name="website" placeholder={t('yourbusiness.com', 'vasafirma.rs')} className={input} autoComplete="url" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" />
-        </div>
-        <div>
-          <label htmlFor={id('business')} className={label}>
-            {t('Business and city', 'Delatnost i grad')}
-          </label>
-          <input id={id('business')} name="business" placeholder={t('Dental clinic in Austin', 'Stomatološka ordinacija, Novi Sad')} className={input} autoCapitalize="sentences" enterKeyHint="next" />
-        </div>
+    <form action={action} onSubmit={attachAttribution} data-lead-ignore className="glass rounded-3xl p-6 sm:p-9">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={id('name')} className={label}>
             {t('Your name', 'Ime i prezime')}
@@ -135,36 +74,26 @@ export function CheckForm() {
           <input id={id('name')} name="name" required minLength={2} className={input} autoComplete="name" autoCapitalize="words" enterKeyHint="next" />
         </div>
         <div>
-          <label htmlFor={id('email')} className={label}>
-            Email
+          <label htmlFor={id('contact')} className={label}>
+            {t('Email or phone', 'Email ili telefon')}
           </label>
-          <input id={id('email')} name="email" type="email" required className={input} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" />
-        </div>
-        <div>
-          <label htmlFor={id('phone')} className={label}>
-            {t('Phone', 'Telefon')} <span className="font-normal text-white/40">{t('(optional)', '(nije obavezno)')}</span>
-          </label>
-          <input id={id('phone')} name="phone" type="tel" className={input} autoComplete="tel" inputMode="tel" enterKeyHint="next" />
-        </div>
-        <div>
-          <label htmlFor={id('timeline')} className={label}>
-            {t('When would you like to start?', 'Kada želite da počnete?')}
-          </label>
-          <select id={id('timeline')} name="timeline" className={input} defaultValue="asap">
-            {timelines(t).map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
+          <input id={id('contact')} name="contact" required minLength={6} className={input} placeholder={t('you@company.com or phone', 'ime@firma.rs ili 06x xxx xxxx')} autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" />
         </div>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-5">
         <label htmlFor={id('message')} className={label}>
-          {t('Anything else we should know?', 'Još nešto što bi trebalo da znamo?')} <span className="font-normal text-white/40">{t('(optional)', '(nije obavezno)')}</span>
+          {t('Your question', 'Vaše pitanje')}
         </label>
-        <textarea id={id('message')} name="message" rows={3} className={input} />
+        <textarea
+          id={id('message')}
+          name="message"
+          required
+          minLength={3}
+          rows={5}
+          className={`${input} resize-none`}
+          placeholder={t('For example: how many leads do my Google Ads bring, and at what cost?', 'Na primer: koliko upita mi donose Google oglasi i po kojoj ceni?')}
+        />
       </div>
 
       {/* Honeypot: hidden from people, filled in by bots. */}
@@ -187,17 +116,14 @@ export function CheckForm() {
       <button
         type="submit"
         disabled={pending}
-        className={`mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-4 font-semibold text-ink-950 shadow-glow transition hover:-translate-y-px hover:bg-white disabled:translate-y-0 disabled:opacity-70 ${submit}`}
+        className="btn-shine group relative mt-6 inline-flex w-full overflow-hidden items-center justify-center gap-2 rounded-full bg-accent px-6 py-4 font-semibold text-ink-950 shadow-glow transition hover:-translate-y-px hover:bg-white disabled:translate-y-0 disabled:opacity-70 max-md:min-h-[54px] max-md:rounded-2xl max-md:text-[17px]"
       >
-        {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-        {pending ? t('Sending…', 'Šaljem…') : t('Send enquiry', 'Pošaljite upit')}
+        {pending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
+        {pending ? t('Sending…', 'Šaljem…') : t('Send', 'Pošaljite')}
+        {!pending && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />}
       </button>
       <p className="mt-4 text-center text-xs text-white/40">
-        {t('We use your details only to reply to you. By sending, you agree to our', 'Vaše podatke koristimo samo da vam odgovorimo. Slanjem prihvatate naše')}{' '}
-        <a href={lp('/terms')} className="underline underline-offset-2 hover:text-white">
-          {t('terms', 'uslove')}
-        </a>{' '}
-        {t('and', 'i')}{' '}
+        {t('We use your details only to reply to you. See the', 'Vaše podatke koristimo samo da vam odgovorimo. Pogledajte')}{' '}
         <a href={lp('/privacy')} className="underline underline-offset-2 hover:text-white">
           {t('privacy notice', 'obaveštenje o privatnosti')}
         </a>

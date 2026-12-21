@@ -26,25 +26,25 @@ const steps = (t: T) => [
   {
     icon: Check,
     when: t('Done', 'Gotovo'),
-    title: t('Your request is in', 'Zahtev je primljen'),
+    title: t('Your question is in', 'Pitanje je stiglo'),
     text: t('It reached us the moment you pressed send. Nothing else is needed from you.', 'Stigao je čim ste ga poslali. Od vas ne treba ništa više.'),
   },
   {
     icon: FileText,
     when: t('Within 1 business day', 'U roku od 1 radnog dana'),
-    title: t('Your audit, by email', 'Analiza stiže na vaš email'),
+    title: t('Our answer', 'Naš odgovor'),
     text: t(
-      'We look at your site, your Google Business Profile and your top local competitors, and write down the few fixes that would bring the most calls.',
-      'Pregledamo vaš sajt, Google Business profil i glavnu lokalnu konkurenciju i izdvojimo nekoliko izmena koje bi vam donele najviše poziva.',
+      'You hear from us by email or phone, whichever you left, with a straight answer to your question.',
+      'Javljamo vam se na email ili telefon koji ste ostavili, sa jasnim odgovorom na vaše pitanje.',
     ),
   },
   {
     icon: MessageSquare,
     when: t('Then, only if you want', 'Zatim, samo ako želite'),
-    title: t('A short call to go through it', 'Kratak razgovor o rezultatima'),
+    title: t('A short call, if it helps', 'Kratak razgovor, ako pomaže'),
     text: t(
-      'Fifteen minutes to answer your questions. No pressure and no long contract: the audit is yours to keep either way.',
-      'Petnaest minuta za vaša pitanja. Bez pritiska i bez dugoročnog ugovora: analiza ostaje vama šta god odlučili.',
+      'Fifteen minutes to look at your site, your traffic and your numbers together. No pressure and no long contract.',
+      'Petnaest minuta da zajedno pogledamo vaš sajt, posete i brojke. Bez pritiska i bez dugoročnog ugovora.',
     ),
   },
 ];

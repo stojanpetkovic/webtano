@@ -19,30 +19,37 @@ export interface CheckState {
   error?: string;
 }
 
-const FIELDS = ['website', 'business', 'timeline', 'name', 'email', 'phone', 'message'] as const;
-
-const SERVICE_KEYS = ['new-website', 'redesign', 'seo', 'ads', 'other'];
+const FIELDS = ['name', 'message'] as const;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE = /^\+?[\d\s()./-]+$/;
 
 /**
- * The free website audit form. It goes straight into the lead admin as a lead
+ * The contact form: name, a way to reply and the question. It goes straight into the lead admin as a lead
  * of the webtano.com site, so it arrives like any client site's enquiry: one
  * record in /admin and one notification email.
  */
 export async function submitCheck(_prev: CheckState, formData: FormData): Promise<CheckState> {
   const t = textFor(formData);
   const fields: Record<string, string> = {};
-  // Several services can be picked; they are stored as one comma list, like the other fields.
-  const services = [...new Set(formData.getAll('service').map(String))].filter((s) => SERVICE_KEYS.includes(s));
-  if (services.length) fields.service = services.join(', ');
   for (const key of FIELDS) {
     const value = formData.get(key)?.toString().trim().slice(0, key === 'message' ? 5000 : 200) ?? '';
     if (value) fields[key] = value;
   }
 
-  if (!fields.name || fields.name.length < 2 || !fields.email || !EMAIL.test(fields.email)) {
-    return { ok: false, error: t('Please fill in your name and a valid email.', 'Upišite ime i ispravan email.') };
+  // One field takes either an email or a phone number; it is stored as the one it is, so the admin can reply.
+  const contact = formData.get('contact')?.toString().trim().slice(0, 200) ?? '';
+  if (EMAIL.test(contact)) fields.email = contact;
+  else if (PHONE.test(contact) && contact.replace(/\D/g, '').length >= 6) fields.phone = contact;
+
+  if (!fields.name || fields.name.length < 2 || !(fields.email || fields.phone)) {
+    return {
+      ok: false,
+      error: t('Please fill in your name and an email or phone number we can reply to.', 'Upišite ime i email ili telefon na koji možemo da vam odgovorimo.'),
+    };
+  }
+  if (!fields.message || fields.message.length < 3) {
+    return { ok: false, error: t('Please write your question.', 'Upišite vaše pitanje.') };
   }
 
   // Bots fill the hidden field; tell them it worked and keep the lead out of the inbox.
@@ -82,7 +89,7 @@ export async function submitCheck(_prev: CheckState, formData: FormData): Promis
     if (!lead) throw new Error('lead insert failed');
     return { ok: true };
   } catch (error) {
-    console.error('Website check form failed:', error);
+    console.error('Contact form failed:', error);
     return { ok: false, error: t('Something went wrong. Please try again in a minute.', 'Nešto nije u redu. Pokušajte ponovo za minut.') };
   }
 }

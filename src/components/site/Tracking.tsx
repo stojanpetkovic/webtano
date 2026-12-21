@@ -290,7 +290,7 @@ function Banner({ onAccept, onReject, onCustomize, gpc }: { onAccept: () => void
       role="region"
       // The newsletter popup looks for this label to stay out of the banner's way, so it is not translated.
       aria-label="Cookie consent"
-      className="fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-2xl rounded-[22px] bg-ink-975 p-4 text-white shadow-float ring-1 ring-white/10 sm:p-6 md:bottom-6"
+      className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-2xl rounded-[22px] bg-ink-975 p-4 text-white shadow-float ring-1 ring-white/10 sm:p-6 md:bottom-6"
     >
       <p className="font-display text-base font-bold max-md:text-[15px]">{t('Your privacy, your choice', 'Vaša privatnost, vaš izbor')}</p>
       <p className="mt-1.5 text-sm leading-relaxed text-white/75 md:hidden">
