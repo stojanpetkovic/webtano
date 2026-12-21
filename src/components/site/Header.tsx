@@ -129,7 +129,7 @@ export function Header() {
             </div>
             <Link
               href={lp('/contact')}
-              className="group hidden items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold whitespace-nowrap text-ink-950 transition hover:bg-accent sm:inline-flex"
+              className="group hidden items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold whitespace-nowrap text-ink-950 transition hover:bg-accent sm:inline-flex md:max-lg:hidden"
             >
               {t('Start a project', 'Započnimo projekat')}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
