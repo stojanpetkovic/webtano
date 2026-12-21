@@ -77,7 +77,7 @@ export function CheckForm() {
           <label htmlFor={id('contact')} className={label}>
             {t('Email or phone', 'Email ili telefon')}
           </label>
-          <input id={id('contact')} name="contact" required minLength={6} className={input} autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" />
+          <input id={id('contact')} name="contact" required minLength={6} className={input} placeholder={t('you@company.com or phone', 'ime@firma.rs ili 06x xxx xxxx')} autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" />
         </div>
       </div>
 
@@ -85,7 +85,15 @@ export function CheckForm() {
         <label htmlFor={id('message')} className={label}>
           {t('Your question', 'Vaše pitanje')}
         </label>
-        <textarea id={id('message')} name="message" required minLength={3} rows={5} className={`${input} resize-none`} />
+        <textarea
+          id={id('message')}
+          name="message"
+          required
+          minLength={3}
+          rows={5}
+          className={`${input} resize-none`}
+          placeholder={t('For example: how many leads do my Google Ads bring, and at what cost?', 'Na primer: koliko upita mi donose Google oglasi i po kojoj ceni?')}
+        />
       </div>
 
       {/* Honeypot: hidden from people, filled in by bots. */}
@@ -108,7 +116,7 @@ export function CheckForm() {
       <button
         type="submit"
         disabled={pending}
-        className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-4 font-semibold text-ink-950 shadow-glow transition hover:-translate-y-px hover:bg-white disabled:translate-y-0 disabled:opacity-70 max-md:min-h-[54px] max-md:rounded-2xl max-md:text-[17px]"
+        className="btn-shine group relative mt-6 inline-flex w-full overflow-hidden items-center justify-center gap-2 rounded-full bg-accent px-6 py-4 font-semibold text-ink-950 shadow-glow transition hover:-translate-y-px hover:bg-white disabled:translate-y-0 disabled:opacity-70 max-md:min-h-[54px] max-md:rounded-2xl max-md:text-[17px]"
       >
         {pending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
         {pending ? t('Sending…', 'Šaljem…') : t('Send', 'Pošaljite')}

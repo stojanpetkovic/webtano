@@ -614,3 +614,60 @@ body:has(.fixed-screen) .tab-spacer {
     opacity: 1;
   }
 }
+
+/* ---------- Contact ---------- */
+
+.contact-beams span {
+  position: absolute;
+  left: -40%;
+  top: var(--y);
+  height: 1px;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(143 227 255 / 0.55), transparent);
+  filter: drop-shadow(0 0 6px rgb(1 175 233 / 0.8));
+  animation: contact-beam 9s linear var(--d) infinite;
+}
+@keyframes contact-beam {
+  to {
+    left: 110%;
+  }
+}
+.contact-step::after {
+  content: "";
+  position: absolute;
+  inset: auto 12px 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(1 175 233 / 0.7), transparent);
+  opacity: 0;
+  animation: contact-step 4.5s ease-in-out calc(1.2s + var(--k) * 1.5s) infinite;
+}
+@keyframes contact-step {
+  10%,
+  30% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0;
+  }
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: btn-shine 3.6s ease-in-out 1.5s infinite;
+}
+@keyframes btn-shine {
+  40%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after,
+  .contact-beams span,
+  .contact-step::after {
+    animation: none;
+  }
+}
