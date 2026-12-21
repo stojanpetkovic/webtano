@@ -5,8 +5,7 @@ import { CookieSettingsLink } from './Tracking';
 
 /**
  * The thin line along the bottom of every page, in place of a footer: the company
- * name and the legal links. On phones the tab bar takes that spot and the same
- * links are in the menu.
+ * name and the legal links. On phones the same links are in the menu.
  */
 export function LegalBar({ lang = DEFAULT_LANG, legalName }: { lang?: Lang; legalName?: string }) {
   const t = translator(lang);

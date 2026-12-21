@@ -144,10 +144,17 @@ export function HeroScene() {
     const hero = canvas?.parentElement;
     if (!canvas || !hero) return;
     const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
-    if (!gl) return;
-    const glass = program(gl, QUAD_VERT, GLASS_FRAG);
-    const orbit = program(gl, ORBIT_VERT, ORBIT_FRAG);
-    if (!glass || !orbit) return;
+    // On phones the words wait for the mark (see .hero-copy in site.css); this lets them in.
+    const reveal = () => {
+      hero.dataset.stage = 'done';
+    };
+    const safety = window.setTimeout(reveal, 6000);
+    const glass = gl && program(gl, QUAD_VERT, GLASS_FRAG);
+    const orbit = gl && program(gl, ORBIT_VERT, ORBIT_FRAG);
+    if (!gl || !glass || !orbit) {
+      reveal();
+      return () => window.clearTimeout(safety);
+    }
 
     const small = window.matchMedia('(max-width: 767px)').matches;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -183,6 +190,11 @@ export function HeroScene() {
     let quality = 1;
     let dpr = 1;
     const view = { aspect: 1, scale: 1, x: 0, y: 0 };
+    // Phones: the entrance plays large in the middle of the screen, then the mark settles
+    // into the space above the headline. Both places are measured from the page.
+    let phone = false;
+    const big = { scale: 0.4, x: 0, y: 0.08 };
+    const rest = { scale: 0.25, x: 0, y: 0.5 };
     const resize = () => {
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
@@ -200,11 +212,19 @@ export function HeroScene() {
         view.scale = 0.42;
         view.x = 0.5;
         view.y = 0.42;
-      } else {
-        // Phones: small, in the free corner beside the headline.
-        view.scale = 0.29;
-        view.x = 0.52;
-        view.y = 0.56;
+      }
+      phone = w < 768;
+      if (phone) {
+        // One unit of the mark's space is 0.24 * h * scale pixels; the mark is about 3 wide and 2.4 tall.
+        const unit = 0.24 * h;
+        big.scale = Math.min((w * 0.84) / (3 * unit), (h * 0.42) / (2.4 * unit));
+        big.y = 0.1;
+        // The headline block is laid out at the bottom; the mark takes the room above it.
+        const copy = hero.querySelector<HTMLElement>('[data-hero-copy]');
+        const first = copy?.firstElementChild as HTMLElement | null;
+        const room = copy && first ? Math.max(copy.offsetTop + first.offsetTop - canvas.offsetTop, h * 0.2) : h * 0.4;
+        rest.scale = Math.min((room * 0.62) / (2.4 * unit), (w * 0.62) / (3 * unit));
+        rest.y = 1 - (2 * room * 0.52) / h;
       }
     };
     resize();
@@ -223,6 +243,7 @@ export function HeroScene() {
       // Storage blocked: the entrance plays each time.
     }
     let clock = played ? INTRO : 0;
+    const skipped = played;
     let age = 0;
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
@@ -338,6 +359,14 @@ export function HeroScene() {
       const flash = Math.exp(-Math.pow((t - FILL - 0.55) * 3.6, 2)) * 0.7 + moving * 0.12;
       // The light crosses the mark while it is still points, then once in the middle of every rest.
       const sweep = t < FILL ? mix(-2.4, 2.6, clamp01((t - GATHERED + 0.35) / 0.95)) : mix(-2.6, 2.8, clamp01((t - (nextAt - HOLD * 0.62)) / 1.5));
+      if (phone) {
+        // Large through the entrance, then it glides up and the words come in under it.
+        const g = still || skipped ? 1 : smooth(clamp01((t - 3.05) / 1.15));
+        if (g > 0.5 && hero.dataset.stage !== 'done') reveal();
+        view.scale = mix(big.scale, rest.scale, g);
+        view.x = mix(big.x, rest.x, g);
+        view.y = mix(big.y, rest.y, g);
+      }
       const lift = view.y + Math.sin(t * 0.8) * 0.012;
 
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -411,7 +440,9 @@ export function HeroScene() {
     io.observe(canvas);
     canvas.dataset.ready = 'true';
 
+    if (!phone) reveal();
     return () => {
+      window.clearTimeout(safety);
       cancelAnimationFrame(frame);
       io.disconnect();
       ro.disconnect();

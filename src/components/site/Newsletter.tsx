@@ -123,9 +123,9 @@ const QUIET = ['/thank-you', '/privacy', '/terms', '/newsletter', '/contact'];
 
 /**
  * The sign-up popup. It waits for real interest (time on the site, scrolling, or
- * the pointer leaving for the tab bar on a desktop), never covers the cookie
+ * the pointer leaving for the browser's tab bar on a desktop), never covers the cookie
  * banner, shows once per visit, and stays away for a month after it is closed.
- * On phones it is a small card above the tab bar instead of a full screen.
+ * On phones it is a small card at the bottom instead of a full screen.
  */
 export function NewsletterPopup() {
   const path = splitPath(usePathname()).path;
@@ -200,7 +200,7 @@ export function NewsletterPopup() {
         aria-labelledby="nl-title"
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md bg-ink-900 text-white ring-1 ring-white/10 outline-none max-md:pointer-events-auto max-md:mx-3 max-md:mb-[calc(5.75rem+env(safe-area-inset-bottom))] max-md:rounded-[22px] max-md:p-5 max-md:shadow-[0_8px_30px_rgb(0_0_0/0.12)]  md:overflow-hidden md:rounded-3xl md:shadow-float"
+        className="relative w-full max-w-md bg-ink-900 text-white ring-1 ring-white/10 outline-none max-md:pointer-events-auto max-md:mx-3 max-md:mb-[calc(0.75rem+env(safe-area-inset-bottom))] max-md:rounded-[22px] max-md:p-5 max-md:shadow-[0_8px_30px_rgb(0_0_0/0.12)]  md:overflow-hidden md:rounded-3xl md:shadow-float"
       >
         <button
           type="button"

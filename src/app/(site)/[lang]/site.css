@@ -156,7 +156,7 @@ body {
 /* ---------- Hero ---------- */
 
 /* The home and dashboard pages are one fixed screen: they fill the space between the header
-   and the legal line (on phones, the tab bar) and do not scroll where it all fits.
+   and the legal line (on larger screens) and do not scroll where it all fits.
    The contact page fills the same space, but scrolls when its form needs more room. */
 :root {
   --screen: calc(100svh - 65px);
@@ -538,5 +538,54 @@ body:has(.fixed-screen) .tab-spacer {
   .dash-grow,
   .dash-fade {
     animation: none;
+  }
+}
+
+/* ---------- Home on phones: the animation first, then the words and buttons ---------- */
+
+/* HeroScene sets data-stage="done" on the hero when the mark has played its entrance large
+   and starts to settle; only then do the headline, text and buttons come in, one after another.
+   Without JavaScript nothing is hidden, and if the scene never reports, the text shows after 7s. */
+@media (max-width: 767px) {
+  .js .hero-copy > *,
+  .js .hero-copy .rise > span > span {
+    animation: none;
+  }
+  .js .hero-copy > * {
+    opacity: 0;
+    animation: hero-copy-late 0.6s ease 7s forwards;
+  }
+  .js [data-stage="done"] .hero-copy > * {
+    animation: hero-copy-in 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .js [data-stage="done"] .hero-copy .rise > span > span {
+    animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.08s + var(--i, 0) * 0.1s);
+  }
+  .js [data-stage="done"] .hero-copy > :nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .js [data-stage="done"] .hero-copy > :nth-child(3) {
+    animation-delay: 0.35s;
+  }
+  .js [data-stage="done"] .hero-copy > :nth-child(4) {
+    animation-delay: 0.55s;
+  }
+}
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes hero-copy-late {
+  to {
+    opacity: 1;
   }
 }

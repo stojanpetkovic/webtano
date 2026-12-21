@@ -33,7 +33,8 @@ export default async function HomePage() {
         </div>
         <HeroScene />
         {/* Sizes follow the screen height too, so everything fits on one screen from laptops to large monitors. */}
-        <div className="relative mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col justify-center px-5 py-[3svh] sm:px-8 max-md:pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
+        {/* On phones the animation takes the screen first; the words and buttons come in below it once it settles (see .hero-copy). */}
+        <div data-hero-copy className="hero-copy relative mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col justify-center px-5 py-[3svh] sm:px-8 max-md:justify-end max-md:pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
           <p className="hero-eyebrow fade-in inline-flex w-fit items-center gap-2.5 rounded-full bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-white/70 uppercase ring-1 ring-white/10 backdrop-blur" style={{ '--d': '0.05s' } as React.CSSProperties}>
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" aria-hidden />
             {t('Websites · Data · Marketing', 'Sajtovi · Podaci · Marketing')}
@@ -50,19 +51,19 @@ export default async function HomePage() {
               </span>
             </span>
           </h1>
-          <p className="fade-in mt-[3svh] max-w-xl text-base leading-relaxed text-pretty text-white/65 sm:text-lg 2xl:text-xl" style={{ '--d': '0.7s' } as React.CSSProperties}>
+          <p className="fade-in mt-[3svh] max-w-xl text-[15px] leading-relaxed text-pretty text-white/65 sm:text-lg 2xl:text-xl" style={{ '--d': '0.7s' } as React.CSSProperties}>
             {t(
               'We build your website and bring it visitors through Google, ShopZona and other platforms. Every lead, every cost and what it earns you comes together on one dashboard, so you know exactly what pays.',
               'Pravimo sajt i dovodimo mu posetioce preko Google-a, ShopZone i drugih platformi. Svaki upit, svaki trošak i ono što vam donese vidite na jednom dashboardu, pa tačno znate šta se isplati.',
             )}
           </p>
-          <div className="fade-in mt-[4svh] flex flex-col gap-3 sm:flex-row" style={{ '--d': '0.9s' } as React.CSSProperties}>
+          <div className="fade-in mt-[4svh] flex flex-col gap-2.5 sm:flex-row sm:gap-3" style={{ '--d': '0.9s' } as React.CSSProperties}>
             <Link href={lp('/contact')} className={primary}>
               {t('Start a project', 'Započnimo projekat')}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
             <Link href={lp('/work')} className={secondary}>
-              {t('See the dashboard', 'Pogledajte dashboard')}
+              {t('See how it works', 'Pogledajte kako to izgleda')}
             </Link>
           </div>
         </div>

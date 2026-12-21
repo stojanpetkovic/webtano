@@ -4,7 +4,6 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import { Header } from '@/components/site/Header';
 import { BackToTop } from '@/components/site/BackToTop';
 import { LegalBar } from '@/components/site/LegalBar';
-import { MobileTabBar } from '@/components/site/MobileTabBar';
 import { RevealObserver } from '@/components/site/RevealObserver';
 import { Spotlight } from '@/components/site/Spotlight';
 import { Tracking } from '@/components/site/Tracking';
@@ -127,9 +126,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <main>{children}</main>
         <LegalBar lang={lang} legalName={company.legal_name} />
         {newsletter.popup && <NewsletterPopup />}
-        {/* Keeps the end of a scrolling page clear of the phone tab bar, or of the legal line on larger screens. */}
-        <div className="tab-spacer h-[calc(6rem+env(safe-area-inset-bottom))] md:h-9" aria-hidden />
-        <MobileTabBar />
+        {/* Keeps the end of a scrolling page clear of the legal line on larger screens, and of the home indicator on phones. */}
+        <div className="tab-spacer h-[env(safe-area-inset-bottom)] md:h-9" aria-hidden />
         <BackToTop />
         {/* Our own collector: page views and call clicks on webtano.com land in the admin like any client site. */}
         <script src="/leads.js" data-site-key={site.leadsSiteKey} defer />

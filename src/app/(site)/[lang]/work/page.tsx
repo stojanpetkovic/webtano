@@ -15,7 +15,7 @@ import { alternates, jsonLd, ogImage } from '@/lib/seo';
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t, lp } = await getI18n();
   return {
-    title: 'Dashboard',
+    title: t('Example dashboard', 'Primer dashboarda'),
     description: t(
       'Visits, leads by source, cost per lead and return on marketing, on one screen. An example of the dashboard every WebTano client gets.',
       'Posete, upiti po izvoru, cena upita i povrat na marketing, na jednom ekranu. Primer dashboarda koji dobija svaki WebTano klijent.',
@@ -77,7 +77,7 @@ export default async function DashboardPage() {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     '@id': `${site.url}${lp('/work')}#page`,
-    name: 'Dashboard',
+    name: t('Example dashboard', 'Primer dashboarda'),
     url: `${site.url}${lp('/work')}`,
     inLanguage: lang === 'sr' ? 'sr-Latn-RS' : 'en-US',
     isPartOf: { '@id': `${site.url}/#website` },
@@ -101,10 +101,10 @@ export default async function DashboardPage() {
           </defs>
         </svg>
         <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden />
-        <div className="relative mx-auto flex h-full max-w-7xl flex-col gap-3 py-8 max-md:pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:gap-[1.6svh] lg:py-[2.4svh]">
+        <div className="relative mx-auto flex h-full max-w-7xl flex-col gap-3 py-8 max-md:pb-[calc(2rem+env(safe-area-inset-bottom))] lg:gap-[1.6svh] lg:py-[2.4svh]">
           <div className="fade-in flex flex-wrap items-end justify-between gap-3" style={{ '--d': '0s' } as React.CSSProperties}>
             <div>
-              <p className="font-mono text-[11px] tracking-[0.16em] text-accent uppercase">Dashboard</p>
+              <p className="font-mono text-[11px] tracking-[0.16em] text-accent uppercase">{t('Example dashboard', 'Primer dashboarda')}</p>
               <h1 className="mt-1.5 font-display text-[clamp(1.7rem,min(3.2vw,5.4svh),2.75rem)] leading-tight tracking-[-0.035em]">
                 {t('Every lead and every euro, ', 'Svaki upit i svaki evro, ')}
                 <span className="text-gradient">{t('on one screen.', 'na jednom ekranu.')}</span>
