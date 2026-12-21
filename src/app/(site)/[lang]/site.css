@@ -512,6 +512,23 @@ body:has(.fixed-screen) .tab-spacer {
     box-shadow: 0 0 0 14px rgb(1 175 233 / 0);
   }
 }
+.dash-live {
+  box-shadow: 0 0 0 0 rgb(52 211 153 / 0.6);
+  animation: dash-live 2.4s ease-out infinite;
+}
+@keyframes dash-live {
+  to {
+    box-shadow: 0 0 0 5px rgb(52 211 153 / 0);
+  }
+}
+/* Light running along the sources bar, from the tools into the dashboard. */
+.dash-feed {
+  background: linear-gradient(90deg, transparent, rgb(143 227 255 / 0.9), rgb(1 175 233 / 0.6), transparent);
+  background-size: 30% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 4px rgb(1 175 233 / 0.9));
+  animation: dash-edge 3.2s linear infinite;
+}
 .dash-insight {
   background:
     radial-gradient(120% 140% at 0% 0%, rgb(1 175 233 / 0.14), transparent 55%),
@@ -532,6 +549,8 @@ body:has(.fixed-screen) .tab-spacer {
     animation: none;
   }
   .dash-card::before,
+  .dash-live,
+  .dash-feed,
   .dash-scan,
   .dash-ping,
   .dash-caret,

@@ -6,7 +6,7 @@ import type { T } from '@/lib/i18n';
  */
 type Tool = { name: string; color: string; path?: string; image?: string };
 
-const TOOLS: Tool[] = [
+export const TOOLS: Tool[] = [
   { name: 'Google Ads', color: '#4285F4', path: 'M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z' },
   { name: 'Google Analytics', color: '#E37400', path: 'M22.84 2.9982v17.9987c.0086 1.6473-1.3197 2.9897-2.967 2.9984a2.9808 2.9808 0 01-.3677-.0208c-1.528-.226-2.6477-1.5558-2.6105-3.1V3.1204c-.0369-1.5458 1.0856-2.8762 2.6157-3.1 1.6361-.1915 3.1178.9796 3.3093 2.6158.014.1201.0208.241.0202.3619zM4.1326 18.0548c-1.6417 0-2.9726 1.331-2.9726 2.9726C1.16 22.6691 2.4909 24 4.1326 24s2.9726-1.3309 2.9726-2.9726-1.331-2.9726-2.9726-2.9726zm7.8728-9.0098c-.0171 0-.0342 0-.0513.0003-1.6495.0904-2.9293 1.474-2.891 3.1256v7.9846c0 2.167.9535 3.4825 2.3505 3.763 1.6118.3266 3.1832-.7152 3.5098-2.327.04-.1974.06-.3983.0593-.5998v-8.9585c.003-1.6474-1.33-2.9852-2.9773-2.9882z' },
   { name: 'Google Search Console', color: '#458CF5', path: 'M8.548 1.156L6.832 2.872v1.682h1.716zm0 3.398v.035H6.832v-.035H3.386L0 7.844v3.577h2.826V8.94c0-.525.429-.954.954-.954h16.476c.525 0 .954.43.954.954v2.48h2.754V7.844l-3.386-3.29H17.3v.035h-1.717v-.035zm7.035 0H17.3V2.872l-1.717-1.716zM8.679 1.188V2.84h6.773V1.188zm11.471 7.07a.834.834 0 00-.132.01l-.543.002c-5.216.014-10.432-.008-15.648.01-.435-.063-.794.436-.716.883v2.264h17.812c-.016-.888.045-1.782-.034-2.666-.104-.342-.427-.502-.739-.502zm-15.422.634a.689.698 0 01.689.698.689.698 0 01-.689.697.689.698 0 01-.688-.697.689.698 0 01.688-.698zm2.134 0a.689.698 0 01.689.698.689.698 0 01-.689.697.689.698 0 01-.688-.697.689.698 0 01.688-.698zM.036 11.645v9.156c0 1.05.858 1.908 1.907 1.908h.883V11.645zm21.174 0v11.064h.882c1.05 0 1.908-.858 1.908-1.908v-9.156zM4.057 13.133v6.85h6.137v-6.85zm13.243.021v3.777l-1.708.977-1.708-.977v-3.758a4.006 4.006 0 000 7.23v2.441h3.457v-2.442a4.006 4.006 0 00-.041-7.248zm-13.243 8.26v1.43h7.925v-1.43z' },
@@ -19,6 +19,24 @@ const TOOLS: Tool[] = [
   { name: 'Astro', color: '#BC52EE', path: 'M8.358 20.162c-1.186-1.07-1.532-3.316-1.038-4.944.856 1.026 2.043 1.352 3.272 1.535 1.897.283 3.76.177 5.522-.678.202-.098.388-.229.608-.36.166.473.209.95.151 1.437-.14 1.185-.738 2.1-1.688 2.794-.38.277-.782.525-1.175.787-1.205.804-1.531 1.747-1.078 3.119l.044.148a3.158 3.158 0 0 1-1.407-1.188 3.31 3.31 0 0 1-.544-1.815c-.004-.32-.004-.642-.048-.958-.106-.769-.472-1.113-1.161-1.133-.707-.02-1.267.411-1.415 1.09-.012.053-.028.104-.045.165h.002zm-5.961-4.445s3.24-1.575 6.49-1.575l2.451-7.565c.092-.366.36-.614.662-.614.302 0 .57.248.662.614l2.45 7.565c3.85 0 6.491 1.575 6.491 1.575L16.088.727C15.93.285 15.663 0 15.303 0H8.697c-.36 0-.615.285-.784.727l-5.516 14.99z' },
 ];
 
+/** One tool's mark, in the current text colour. */
+export function ToolIcon({ name, className = 'h-[18px] w-[18px]' }: { name: string; className?: string }) {
+  const tool = TOOLS.find((x) => x.name === name);
+  if (!tool) return null;
+  return tool.path ? (
+    <svg viewBox="0 0 24 24" className={`${className} shrink-0 fill-current`} role="img" aria-label={tool.name}>
+      <path d={tool.path} />
+    </svg>
+  ) : (
+    <span
+      role="img"
+      aria-label={tool.name}
+      className={`${className} block shrink-0 bg-current`}
+      style={{ mask: `url(${tool.image}) center / contain no-repeat`, WebkitMask: `url(${tool.image}) center / contain no-repeat` }}
+    />
+  );
+}
+
 export function ToolLogos({ t }: { t: T }) {
   return (
     <div className="flex items-center gap-x-4 gap-y-2 max-md:justify-center">
@@ -26,18 +44,7 @@ export function ToolLogos({ t }: { t: T }) {
       <ul className="flex items-center gap-3.5 sm:gap-4" aria-label={t('Tools we work with', 'Alati sa kojima radimo')}>
         {TOOLS.map((tool) => (
           <li key={tool.name} title={tool.name} className="tool-logo text-white/40 transition duration-300 hover:text-(--brand)" style={{ '--brand': tool.color } as React.CSSProperties}>
-            {tool.path ? (
-              <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-current lg:h-5 lg:w-5" role="img" aria-label={tool.name}>
-                <path d={tool.path} />
-              </svg>
-            ) : (
-              <span
-                role="img"
-                aria-label={tool.name}
-                className="block h-[18px] w-[18px] bg-current lg:h-5 lg:w-5"
-                style={{ mask: `url(${tool.image}) center / contain no-repeat`, WebkitMask: `url(${tool.image}) center / contain no-repeat` }}
-              />
-            )}
+            <ToolIcon name={tool.name} className="h-[18px] w-[18px] lg:h-5 lg:w-5" />
           </li>
         ))}
       </ul>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Sparkles } from 'lucide-react';
 import { CountUp } from '@/components/site/CountUp';
+import { ToolIcon } from '@/components/site/ToolLogos';
 import { site } from '@/content/site';
 import type { T } from '@/lib/i18n';
 import { getI18n } from '@/lib/i18n-site';
@@ -26,17 +27,21 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const kpis = (t: T) => [
-  { label: t('Visits', 'Posete'), value: t('18,420', '18.420'), change: '+14%', good: true, spark: [8, 9, 8.5, 10, 11, 10.5, 12, 13, 12.5, 14] },
-  { label: t('Leads', 'Upiti'), value: '486', change: '+22%', good: true, spark: [5, 6, 5.5, 7, 7.5, 8, 7.8, 9, 10, 11] },
-  { label: t('Cost per lead', 'Cena po upitu'), value: t('€7.80', '7,80 €'), change: '−11%', good: true, spark: [11, 10.5, 10.8, 10, 9.6, 9.2, 9.4, 8.6, 8.2, 7.8] },
-  { label: t('Return on ad spend', 'Povrat na oglase'), value: t('5.4×', '5,4×'), change: '+0,6', good: true, spark: [3.8, 4, 4.1, 4.3, 4.2, 4.6, 4.8, 5, 5.1, 5.4] },
+  { label: t('Visits', 'Posete'), from: ['Google Analytics'], value: t('18,420', '18.420'), change: '+14%', good: true, spark: [8, 9, 8.5, 10, 11, 10.5, 12, 13, 12.5, 14] },
+  { label: t('Leads', 'Upiti'), from: ['Google Analytics', 'ShopZona'], value: '486', change: '+22%', good: true, spark: [5, 6, 5.5, 7, 7.5, 8, 7.8, 9, 10, 11] },
+  { label: t('Cost per lead', 'Cena po upitu'), from: ['Google Ads', 'Meta'], value: t('€7.80', '7,80 €'), change: '−11%', good: true, spark: [11, 10.5, 10.8, 10, 9.6, 9.2, 9.4, 8.6, 8.2, 7.8] },
+  { label: t('Return on ad spend', 'Povrat na oglase'), from: ['Google Ads', 'Meta'], value: t('5.4×', '5,4×'), change: '+0,6', good: true, spark: [3.8, 4, 4.1, 4.3, 4.2, 4.6, 4.8, 5, 5.1, 5.4] },
 ];
 
+// The tools the numbers come from, in the order they feed the dashboard.
+const FEEDS = ['Google Ads', 'Google Analytics', 'Google Search Console', 'Google Business Profile', 'Meta', 'Semrush', 'ShopZona'];
+
 const sources = (t: T) => [
-  { name: 'Google', share: 44, cost: t('€8.90', '8,90 €') },
-  { name: 'ShopZona', share: 27, cost: t('€5.20', '5,20 €') },
-  { name: 'Meta', share: 18, cost: t('€10.40', '10,40 €') },
-  { name: t('Direct', 'Direktno'), share: 11, cost: '0 €' },
+  { icon: 'Google Ads', name: 'Google Ads', share: 31, cost: t('€9.60 per lead', '9,60 € po upitu') },
+  { icon: 'ShopZona', name: 'ShopZona', share: 24, cost: t('€5.20 per lead', '5,20 € po upitu') },
+  { icon: 'Google Business Profile', name: t('Business Profile', 'Business profil'), share: 19, cost: t('no ad cost', 'bez troška oglasa') },
+  { icon: 'Meta', name: 'Meta', share: 15, cost: t('€11.40 per lead', '11,40 € po upitu') },
+  { icon: 'Google Search Console', name: t('Google search', 'Google pretraga'), share: 11, cost: t('organic', 'organski') },
 ];
 
 // Thirty days of example visits and leads: a steady climb with weekly rhythm, the same on every visit.
@@ -66,7 +71,7 @@ function Spark({ values }: { values: number[] }) {
   );
 }
 
-const card = 'dash-card relative overflow-hidden rounded-2xl p-4 lg:p-[min(2.2svh,1.25rem)]';
+const card = 'dash-card relative overflow-hidden rounded-2xl p-4 lg:p-[min(2.2svh,1.25rem)] low:p-3';
 const small = 'font-mono text-[10px] tracking-[0.14em] text-white/45 uppercase';
 
 export default async function DashboardPage() {
@@ -101,10 +106,10 @@ export default async function DashboardPage() {
           </defs>
         </svg>
         <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden />
-        <div className="relative mx-auto flex h-full max-w-7xl flex-col gap-3 py-8 max-md:pb-[calc(2rem+env(safe-area-inset-bottom))] lg:gap-[1.6svh] lg:py-[2.4svh]">
+        <div className="relative mx-auto flex h-full max-w-7xl flex-col gap-3 py-8 max-md:pb-[calc(2rem+env(safe-area-inset-bottom))] lg:gap-[1.6svh] lg:py-[2.4svh] low:gap-2 low:py-3">
           <div className="fade-in flex flex-wrap items-end justify-between gap-3" style={{ '--d': '0s' } as React.CSSProperties}>
             <div>
-              <p className="font-mono text-[11px] tracking-[0.16em] text-accent uppercase">{t('Example dashboard', 'Primer dashboarda')}</p>
+              <p className="font-mono text-[11px] tracking-[0.16em] text-accent uppercase low:hidden">{t('How it works · example', 'Kako to izgleda · primer')}</p>
               <h1 className="mt-1.5 font-display text-[clamp(1.7rem,min(3.2vw,5.4svh),2.75rem)] leading-tight tracking-[-0.035em]">
                 {t('Every lead and every euro, ', 'Svaki upit i svaki evro, ')}
                 <span className="text-gradient">{t('on one screen.', 'na jednom ekranu.')}</span>
@@ -115,25 +120,49 @@ export default async function DashboardPage() {
             </p>
           </div>
 
+          {/* The tools the data comes from, each connected by a pulse of light into the dashboard below. */}
+          <div className={`${card} fade-in flex flex-wrap items-center gap-x-5 gap-y-2 lg:py-[min(1.4svh,0.8rem)]`} style={{ '--d': '0.08s' } as React.CSSProperties}>
+            <p className={`${small} shrink-0 max-md:basis-full`}>{t('Data sources', 'Izvori podataka')}</p>
+            <ul className="flex flex-1 items-center gap-x-4 gap-y-2 max-md:justify-between lg:justify-between">
+              {FEEDS.map((name, i) => (
+                <li key={name} title={name} className="relative flex items-center gap-2 text-[12px] text-white/70">
+                  <span className="relative flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.05] text-white/80 ring-1 ring-white/10">
+                    <ToolIcon name={name} className="h-3.5 w-3.5" />
+                    <span className="dash-live absolute -top-0.5 -right-0.5 h-1.5 w-1.5 rounded-full bg-emerald-400" style={{ animationDelay: `${i * 0.35}s` }} aria-hidden />
+                  </span>
+                  <span className="max-xl:hidden">{name.replace('Google ', '')}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="dash-feed pointer-events-none absolute inset-x-0 bottom-0 h-px" aria-hidden />
+          </div>
+
           {/* The four numbers a client asks about first. */}
-          <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-[1.4svh]">
+          <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-[1.4svh] low:gap-2">
             {kpis(t).map((k, i) => (
               <div key={k.label} className={`${card} fade-in`} style={{ '--d': `${0.15 + i * 0.08}s` } as React.CSSProperties}>
-                <dt className={small}>{k.label}</dt>
-                <dd className="mt-1.5 flex items-end justify-between gap-2">
+                <dt className={`${small} flex items-center justify-between gap-2`}>
+                  {k.label}
+                  <span className="flex gap-1.5 text-white/35" title={k.from.join(' + ')}>
+                    {k.from.map((f) => (
+                      <ToolIcon key={f} name={f} className="h-3 w-3" />
+                    ))}
+                  </span>
+                </dt>
+                <dd className="mt-1.5 flex items-end justify-between gap-2 low:mt-1">
                   <span className="font-display text-2xl leading-none whitespace-nowrap lg:text-[clamp(1.5rem,4.2svh,2.25rem)]">
                     <CountUp value={k.value} />
                   </span>
                   <Spark values={k.spark} />
                 </dd>
-                <p className="mt-1 text-xs text-emerald-300/90">
+                <p className="mt-1 text-xs text-emerald-300/90 low:mt-0.5">
                   {k.change} <span className="text-white/35 low:hidden">{t('vs. previous 30 days', 'u odnosu na prethodnih 30 dana')}</span>
                 </p>
               </div>
             ))}
           </dl>
 
-          <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-12 lg:gap-[1.4svh]">
+          <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-12 lg:gap-[1.4svh] low:gap-2">
             {/* Visits and leads over the month, with a scan line passing over them. */}
             <div className={`${card} fade-in flex min-h-56 flex-col lg:col-span-8 lg:min-h-0`} style={{ '--d': '0.5s' } as React.CSSProperties}>
               <div className="flex items-center justify-between gap-4">
@@ -166,20 +195,19 @@ export default async function DashboardPage() {
             {/* Where the leads come from, and what each one costs there. */}
             <div className={`${card} fade-in flex flex-col lg:col-span-4`} style={{ '--d': '0.6s' } as React.CSSProperties}>
               <p className={small}>{t('Leads by source', 'Upiti po izvoru')}</p>
-              <ul className="mt-3 flex flex-1 flex-col justify-around gap-3 lg:mt-[1.2svh] lg:gap-[1svh]">
+              <ul className="mt-3 flex flex-1 flex-col justify-around gap-3 lg:mt-[1svh] lg:gap-[0.6svh] low:mt-1.5 low:gap-1">
                 {sources(t).map((s, i) => (
-                  <li key={s.name}>
-                    <div className="flex items-baseline justify-between gap-3 text-sm">
-                      <span className="text-white/85">
-                        {s.name}
-                        <span className="ml-2 text-[11px] text-white/40">
-                          {s.cost} {t('per lead', 'po upitu')}
-                        </span>
+                  <li key={s.icon}>
+                    <div className="flex items-center justify-between gap-3 text-sm low:text-[13px]">
+                      <span className="flex min-w-0 items-center gap-2 text-white/85">
+                        <ToolIcon name={s.icon} className="h-3.5 w-3.5 text-white/60" />
+                        <span className="truncate">{s.name}</span>
+                        <span className="truncate text-[11px] text-white/40">{s.cost}</span>
                       </span>
                       <span className="font-display text-white">{s.share}%</span>
                     </div>
-                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
-                      <div className="dash-grow h-full rounded-full bg-gradient-to-r from-azure-600 to-accent shadow-[0_0_12px_rgb(1_175_233/0.6)]" style={{ width: `${s.share * 2}%`, animationDelay: `${0.7 + i * 0.1}s` }} />
+                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/[0.06] low:mt-0.5 low:h-1">
+                      <div className="dash-grow h-full rounded-full bg-gradient-to-r from-azure-600 to-accent shadow-[0_0_12px_rgb(1_175_233/0.6)]" style={{ width: `${s.share * 3}%`, animationDelay: `${0.7 + i * 0.1}s` }} />
                     </div>
                   </li>
                 ))}
@@ -187,26 +215,41 @@ export default async function DashboardPage() {
             </div>
           </div>
 
-          <div className="grid gap-3 lg:grid-cols-12 lg:gap-[1.4svh]">
+          <div className="grid gap-3 lg:grid-cols-12 lg:gap-[1.4svh] low:gap-2">
             {/* What the numbers mean, the way the dashboard writes it for the client. */}
-            <div className={`${card} dash-insight fade-in flex items-start gap-3 lg:col-span-8`} style={{ '--d': '0.8s' } as React.CSSProperties}>
+            <div className={`${card} dash-insight fade-in flex items-start gap-3 lg:col-span-6`} style={{ '--d': '0.8s' } as React.CSSProperties}>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent ring-1 ring-accent/30">
                 <Sparkles className="h-[18px] w-[18px]" aria-hidden />
               </span>
               <div className="min-w-0">
                 <p className={small}>{t('AI insight', 'AI uvid')}</p>
-                <p className="mt-1 text-sm leading-relaxed text-white/80 lg:text-[15px]">
+                <p className="mt-1 text-sm leading-relaxed text-white/80 lg:text-[15px] low:text-[13px] low:leading-snug">
                   {t(
-                    'ShopZona brings 27% of leads at the lowest cost, €5.20 each. Moving 15% of the Meta budget there should bring about 38 more leads a month.',
-                    'ShopZona donosi 27% upita po najnižoj ceni, 5,20 € po upitu. Ako 15% budžeta sa Mete prebacite tamo, možete očekivati oko 38 upita više mesečno.',
+                    'ShopZona and the Google Business Profile bring the cheapest leads: €5.20 each and no ad cost at all. Moving 20% of the Meta budget to ShopZona should bring about 40 more leads a month.',
+                    'ShopZona i Google Business profil donose najjeftinije upite: 5,20 € po upitu i bez ikakvog troška oglasa. Ako 20% budžeta sa Mete prebacite na ShopZonu, možete očekivati oko 40 upita više mesečno.',
                   )}
                   <span className="dash-caret ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 bg-accent" aria-hidden />
                 </p>
               </div>
             </div>
 
+            {/* How visible the client is in search, as Semrush tracks it. */}
+            <div className={`${card} fade-in lg:col-span-3`} style={{ '--d': '0.85s' } as React.CSSProperties}>
+              <p className={`${small} flex items-center justify-between gap-2`}>
+                {t('Search visibility', 'Vidljivost u pretrazi')}
+                <ToolIcon name="Semrush" className="h-3 w-3 text-white/35" />
+              </p>
+              <p className="mt-1 flex items-baseline gap-2">
+                <span className="font-display text-lg text-white lg:text-xl">
+                  <CountUp value={t('18.4%', '18,4%')} />
+                </span>
+                <span className="text-xs text-emerald-300/90">+2,1</span>
+              </p>
+              <p className="mt-0.5 text-[11px] text-white/40">{t('42 keywords in the top 10', '42 ključne reči u top 10')}</p>
+            </div>
+
             {/* The economics: what came in, what went out, what is left. */}
-            <dl className={`${card} fade-in grid grid-cols-3 gap-2 lg:col-span-4`} style={{ '--d': '0.9s' } as React.CSSProperties}>
+            <dl className={`${card} fade-in grid grid-cols-3 gap-2 lg:col-span-3`} style={{ '--d': '0.9s' } as React.CSSProperties}>
               {[
                 { label: t('Revenue', 'Prihod'), value: t('€21,300', '21.300 €') },
                 { label: t('Marketing', 'Marketing'), value: t('€3,790', '3.790 €') },
@@ -214,7 +257,7 @@ export default async function DashboardPage() {
               ].map((m) => (
                 <div key={m.label}>
                   <dt className={small}>{m.label}</dt>
-                  <dd className="mt-1 font-display text-lg text-white lg:text-xl">
+                  <dd className="mt-1 font-display text-lg whitespace-nowrap text-white lg:text-[clamp(0.95rem,1.15vw,1.25rem)]">
                     <CountUp value={m.value} />
                   </dd>
                 </div>
