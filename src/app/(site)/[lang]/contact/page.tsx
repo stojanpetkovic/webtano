@@ -54,8 +54,8 @@ export default async function ContactPage() {
           </h1>
           <p className="fade-in mt-[2.5svh] max-w-md leading-relaxed text-white/60" style={{ '--d': '0.5s' } as React.CSSProperties}>
             {t(
-              'A new website, a redesign, more calls from Google or ads that finally pay off. Tell us where you are, and we will tell you honestly what we would do.',
-              'Novi sajt, redizajn, više poziva sa Google-a ili oglasi koji se konačno isplate. Recite nam gde ste sada, a mi ćemo vam iskreno reći šta bismo uradili.',
+              'A website, more visitors, a clearer view of your leads and what they earn. Ask us anything; we answer within one business day.',
+              'Sajt, više poseta, jasna slika o upitima i o tome koliko vam donose. Pitajte nas bilo šta, odgovaramo u roku od jednog radnog dana.',
             )}
           </p>
 

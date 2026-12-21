@@ -3,13 +3,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { BriefcaseBusiness, House, Send } from 'lucide-react';
+import { ChartNoAxesCombined, House, Send } from 'lucide-react';
 import { useLocalePath, useT } from '@/components/i18n/LangProvider';
 import { splitPath, type T } from '@/lib/i18n';
 
 const tabs = (t: T) => [
   { href: '/', label: t('Home', 'Početna'), icon: House },
-  { href: '/work', label: t('Projects', 'Projekti'), icon: BriefcaseBusiness },
+  { href: '/work', label: 'Dashboard', icon: ChartNoAxesCombined },
 ];
 
 /**

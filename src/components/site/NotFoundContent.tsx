@@ -3,11 +3,11 @@ import { ArrowRight } from 'lucide-react';
 import { DEFAULT_LANG, localePath, translator, type Lang, type T } from '@/lib/i18n';
 
 const links = (t: T) => [
-  { href: '/', label: t('Home', 'Početna'), text: t('Websites, SEO and Google Ads for small and local businesses.', 'Izrada sajtova, SEO i Google oglašavanje za male i lokalne firme.') },
+  { href: '/', label: t('Home', 'Početna'), text: t('Websites, traffic, leads and the numbers behind them.', 'Sajtovi, posete, upiti i brojke iza njih.') },
   {
     href: '/work',
-    label: t('Projects', 'Projekti'),
-    text: t('The websites we have built.', 'Sajtovi koje smo napravili.'),
+    label: 'Dashboard',
+    text: t('Leads, costs and returns on one screen.', 'Upiti, troškovi i zarada na jednom ekranu.'),
   },
   { href: '/contact', label: t('Contact', 'Kontakt'), text: t('Tell us about your project.', 'Recite nam nešto o svom projektu.') },
   { href: '/blog', label: 'Blog', text: t('Guides on websites, SEO, Google Ads and call tracking.', 'Saveti o sajtovima, SEO-u, Google oglašavanju i praćenju poziva.') },

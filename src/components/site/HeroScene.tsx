@@ -7,7 +7,7 @@ import { GLASS_FRAG, ORBIT_FRAG, ORBIT_VERT, QUAD_VERT } from './heroShaders';
  * The homepage's centrepiece: liquid glass, rendered live with WebGL and no libraries.
  * Points of light sweep in from deep space and gather into the WebTano mark; it fills with
  * glass and the points fly off into a ring around it. From then on the glass keeps flowing
- * from one shape to the next: the mark, a website, a rising chart. The pointer carries
+ * from one shape to the next: the mark, a dashboard, rising traffic, a funnel of leads. The pointer carries
  * a drop of its own that sticks to the glass, and a click moves on to the next shape.
  * The entrance plays once per visit.
  *
@@ -39,19 +39,19 @@ const SHAPES: Shape[] = [
     ],
     dot: [1.26, 0.92, 0, 0.275],
   },
-  // A website: the browser window, its top bar, a headline and a button.
+  // The dashboard: a window with its top bar, and a trend line climbing to the dot.
   {
     rods: [
       rod(-1.3, 0.88, -1.3, -0.88, 0.1),
       rod(-1.3, -0.88, 1.3, -0.88, 0.1),
       rod(1.3, -0.88, 1.3, 0.88, 0.1),
       rod(1.3, 0.88, -1.3, 0.88, 0.1),
-      rod(-1.3, 0.47, 1.3, 0.47, 0.055),
-      rod(-0.82, 0.02, 0.3, 0.02, 0.13),
+      rod(-1.3, 0.5, 1.3, 0.5, 0.05),
+      rod(-0.86, -0.5, 0.18, -0.02, 0.1),
     ],
-    dot: [0.68, -0.42, 0, 0.23],
+    dot: [0.72, 0.16, 0, 0.17],
   },
-  // Growth: five rising bars with the dot over the tallest.
+  // Traffic: five rising bars with the dot over the tallest.
   {
     rods: [
       rod(-1.16, -0.9, -1.16, -0.58, 0.19),
@@ -62,6 +62,18 @@ const SHAPES: Shape[] = [
       rod(1.16, -0.9, 1.16, 0.74, 0.18),
     ],
     dot: [1.16, 1.24, 0, 0.19],
+  },
+  // Leads: a funnel that narrows to a spout, with one lead dropping out of it.
+  {
+    rods: [
+      rod(-1.3, 0.9, 1.3, 0.9, 0.09),
+      rod(-1.3, 0.9, -0.22, -0.32, 0.12),
+      rod(1.3, 0.9, 0.22, -0.32, 0.12),
+      rod(0, -0.32, 0, -0.86, 0.2),
+      rod(-0.72, 0.3, 0.72, 0.3, 0.06),
+      rod(0, -0.32, 0, -0.86, 0.19),
+    ],
+    dot: [0, -1.32, 0, 0.17],
   },
 ];
 
