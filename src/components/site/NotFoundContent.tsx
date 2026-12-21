@@ -7,7 +7,7 @@ const links = (t: T) => [
   {
     href: '/work',
     label: t('Projects', 'Projekti'),
-    text: t('Real results, from our clients’ own tracking.', 'Pravi rezultati, iz praćenja samih klijenata.'),
+    text: t('The websites we have built.', 'Sajtovi koje smo napravili.'),
   },
   { href: '/contact', label: t('Contact', 'Kontakt'), text: t('Tell us about your project.', 'Recite nam nešto o svom projektu.') },
   { href: '/blog', label: 'Blog', text: t('Guides on websites, SEO, Google Ads and call tracking.', 'Saveti o sajtovima, SEO-u, Google oglašavanju i praćenju poziva.') },

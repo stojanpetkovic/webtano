@@ -24,7 +24,7 @@ const timelines = (t: T) => [
 
 // Dark fields; on phones 17px text (so iOS never zooms in) and 52px tall.
 const input =
-  'mt-2 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder:text-white/30 transition hover:border-white/20 focus:border-accent focus:bg-white/[0.06] focus:ring-4 focus:ring-accent/15 focus:outline-none max-md:min-h-[52px] max-md:text-[17px] [&>option]:bg-ink-900';
+  'mt-2 w-full rounded-xl lg:mt-1 lg:py-2 lg:text-[15px] low:py-1.5 border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder:text-white/30 transition hover:border-white/20 focus:border-accent focus:bg-white/[0.06] focus:ring-4 focus:ring-accent/15 focus:outline-none max-md:min-h-[52px] max-md:text-[17px] [&>option]:bg-ink-900';
 const label = 'text-sm font-medium text-white/80 max-md:text-[15px]';
 // Service chips: 44px touch targets on phones.
 const chip =
@@ -97,7 +97,7 @@ export function CheckForm() {
       action={action}
       onSubmit={attachAttribution}
       data-lead-ignore
-      className="glass rounded-3xl p-6 sm:p-9"
+      className="glass rounded-3xl p-6 sm:p-8 lg:px-8 lg:py-[min(3svh,2rem)]"
     >
       <fieldset>
         <legend className={label}>
@@ -115,7 +115,7 @@ export function CheckForm() {
         </div>
       </fieldset>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:mt-[2svh] lg:gap-y-[1.6svh]">
         <div>
           <label htmlFor={id('website')} className={label}>
             {t('Current website', 'Trenutni sajt')}
@@ -160,11 +160,11 @@ export function CheckForm() {
         </div>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 lg:mt-[1.6svh]">
         <label htmlFor={id('message')} className={label}>
           {t('Anything else we should know?', 'Još nešto što bi trebalo da znamo?')} <span className="font-normal text-white/40">{t('(optional)', '(nije obavezno)')}</span>
         </label>
-        <textarea id={id('message')} name="message" rows={3} className={input} />
+        <textarea id={id('message')} name="message" rows={2} className={`${input} low:h-12`} />
       </div>
 
       {/* Honeypot: hidden from people, filled in by bots. */}
@@ -187,12 +187,12 @@ export function CheckForm() {
       <button
         type="submit"
         disabled={pending}
-        className={`mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-4 font-semibold text-ink-950 shadow-glow transition hover:-translate-y-px hover:bg-white disabled:translate-y-0 disabled:opacity-70 ${submit}`}
+        className={`mt-7 inline-flex w-full lg:mt-[2svh] lg:py-3 items-center justify-center gap-2 rounded-full bg-accent px-6 py-4 font-semibold text-ink-950 shadow-glow transition hover:-translate-y-px hover:bg-white disabled:translate-y-0 disabled:opacity-70 ${submit}`}
       >
         {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
         {pending ? t('Sending…', 'Šaljem…') : t('Send enquiry', 'Pošaljite upit')}
       </button>
-      <p className="mt-4 text-center text-xs text-white/40">
+      <p className="mt-4 text-center text-xs lg:mt-[1.4svh] text-white/40">
         {t('We use your details only to reply to you. By sending, you agree to our', 'Vaše podatke koristimo samo da vam odgovorimo. Slanjem prihvatate naše')}{' '}
         <a href={lp('/terms')} className="underline underline-offset-2 hover:text-white">
           {t('terms', 'uslove')}

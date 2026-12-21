@@ -35,14 +35,14 @@ export default async function ContactPage() {
   ].filter(Boolean) as { icon: typeof Mail; label: string; value: string; href?: string }[];
 
   return (
-    <section className="bg-spotlight relative overflow-hidden px-5 pt-20 pb-28 sm:px-8 sm:pt-28 sm:pb-36">
+    <section className="bg-spotlight relative overflow-hidden flex min-h-(--screen) items-center px-5 py-10 sm:px-8 lg:py-[2svh] low:py-[1svh]">
       <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden />
-      <div className="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+      <div className="relative mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-14">
         <div>
           <p className="fade-in font-mono text-[11px] tracking-[0.16em] text-accent uppercase" style={{ '--d': '0s' } as React.CSSProperties}>
             {t('Contact', 'Kontakt')}
           </p>
-          <h1 className="rise mt-5 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.98] tracking-[-0.045em] text-white">
+          <h1 className="rise mt-[2svh] font-display text-[clamp(2.4rem,min(4.4vw,8svh),4.25rem)] leading-[0.98] tracking-[-0.045em] text-white">
             <span>
               <span style={{ '--i': 0 } as React.CSSProperties}>{t('Let’s talk about', 'Hajde da razgovaramo')}</span>
             </span>
@@ -52,16 +52,16 @@ export default async function ContactPage() {
               </span>
             </span>
           </h1>
-          <p className="fade-in mt-7 max-w-md text-lg leading-relaxed text-white/60" style={{ '--d': '0.5s' } as React.CSSProperties}>
+          <p className="fade-in mt-[2.5svh] max-w-md leading-relaxed text-white/60" style={{ '--d': '0.5s' } as React.CSSProperties}>
             {t(
               'A new website, a redesign, more calls from Google or ads that finally pay off. Tell us where you are, and we will tell you honestly what we would do.',
               'Novi sajt, redizajn, više poziva sa Google-a ili oglasi koji se konačno isplate. Recite nam gde ste sada, a mi ćemo vam iskreno reći šta bismo uradili.',
             )}
           </p>
 
-          <dl className="fade-in mt-12 divide-y divide-white/10 border-y border-white/10" style={{ '--d': '0.7s' } as React.CSSProperties}>
+          <dl className="fade-in mt-[3svh] divide-y divide-white/10 border-y border-white/10" style={{ '--d': '0.7s' } as React.CSSProperties}>
             {rows.map((r) => (
-              <div key={r.label} className="flex items-center gap-4 py-4">
+              <div key={r.label} className="flex items-center gap-4 py-[min(1.2svh,0.75rem)]">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] text-accent ring-1 ring-white/10">
                   <r.icon className="h-[18px] w-[18px]" aria-hidden />
                 </span>
@@ -82,7 +82,7 @@ export default async function ContactPage() {
           </dl>
 
           {/* The registered business, as in the business register. */}
-          <div className="fade-in mt-8 flex gap-4" style={{ '--d': '0.85s' } as React.CSSProperties}>
+          <div className="fade-in mt-[2.5svh] flex gap-4 low:hidden" style={{ '--d': '0.85s' } as React.CSSProperties}>
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] text-white/50 ring-1 ring-white/10">
               <Building2 className="h-[18px] w-[18px]" aria-hidden />
             </span>

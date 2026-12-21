@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Laptops with a low window: tighter spacing, so the fixed pages still fit. */
+@custom-variant low (@media (min-width: 1024px) and (max-height: 720px));
+
 @theme inline {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -152,10 +155,18 @@ body {
 
 /* ---------- Hero ---------- */
 
-/* The homepage is one fixed screen: the footer and the phone tab bar spacer are left out,
-   and the page does not scroll where the screen is tall enough to hold it all. */
-body:has(.home-fixed) > footer,
-body:has(.home-fixed) .tab-spacer {
+/* The home and projects pages are one fixed screen: they fill the space between the header
+   and the legal line (on phones, the tab bar) and do not scroll where it all fits.
+   The contact page fills the same space, but scrolls when its form needs more room. */
+:root {
+  --screen: calc(100svh - 65px);
+}
+@media (min-width: 768px) {
+  :root {
+    --screen: calc(100svh - 65px - 2.25rem);
+  }
+}
+body:has(.fixed-screen) .tab-spacer {
   display: none;
 }
 /* Low laptop screens: the eyebrow goes, so the headline and buttons keep their room. */
@@ -165,8 +176,8 @@ body:has(.home-fixed) .tab-spacer {
   }
 }
 @media (min-height: 620px) {
-  html:has(.home-fixed),
-  body:has(.home-fixed) {
+  html:has(.fixed-screen),
+  body:has(.fixed-screen) {
     overflow: hidden;
     overscroll-behavior: none;
   }

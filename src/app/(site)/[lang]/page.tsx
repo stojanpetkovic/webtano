@@ -4,9 +4,6 @@ import { ArrowRight } from 'lucide-react';
 import { alternates, ogImage } from '@/lib/seo';
 import { CountUp } from '@/components/site/CountUp';
 import { HeroScene } from '@/components/site/HeroScene';
-import { CookieSettingsLink } from '@/components/site/Tracking';
-import { site } from '@/content/site';
-import { appSettings } from '@/lib/admin/settings';
 import type { T } from '@/lib/i18n';
 import { getI18n } from '@/lib/i18n-site';
 
@@ -32,13 +29,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const { lang, t, lp } = await getI18n();
-  const { company } = await appSettings();
   const headline = lang === 'sr' ? ['Sajtovi koji', 'donose'] : ['Websites that', 'bring in'];
 
   return (
     <>
-      {/* The whole homepage is this one screen: no scrolling, no footer (see .home-fixed in site.css). */}
-      <section className="home-fixed bg-spotlight relative isolate flex h-[calc(100svh-4rem)] min-h-[32rem] flex-col overflow-hidden text-white">
+      {/* The whole homepage is this one screen: no scrolling, no footer (see .fixed-screen in site.css). */}
+      <section className="fixed-screen bg-spotlight relative isolate flex h-(--screen) min-h-[32rem] flex-col overflow-hidden text-white">
         <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
           <div className="hero-aurora hero-aurora-a" />
           <div className="hero-aurora hero-aurora-b" />
@@ -94,23 +90,6 @@ export default async function HomePage() {
               </div>
             ))}
           </dl>
-          {/* The page has no footer, so the company name and legal links sit on this thin line. */}
-          <div className="border-t border-white/[0.06]">
-            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 text-[11px] text-white/35 sm:px-8">
-              <p className="truncate">
-                © {new Date().getFullYear()} {company.legal_name.trim() || site.legalName}
-              </p>
-              <p className="flex shrink-0 items-center gap-4">
-                <Link href={lp('/privacy')} className="transition hover:text-white">
-                  {t('Privacy', 'Privatnost')}
-                </Link>
-                <Link href={lp('/terms')} className="transition hover:text-white">
-                  {t('Terms', 'Uslovi')}
-                </Link>
-                <CookieSettingsLink className="transition hover:text-white" />
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
