@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { t, lp } = await getI18n();
   return {
     title: t('Thank you', 'Hvala'),
-    description: t('Your free website audit request is in. Here is what happens next.', 'Vaš zahtev za besplatnu analizu sajta je primljen. Evo šta sledi.'),
+    description: t('Your enquiry is in. Here is what happens next.', 'Vaš upit je primljen. Evo šta sledi.'),
     robots: { index: false, follow: true },
     alternates: { canonical: lp('/thank-you') },
   };
@@ -140,15 +140,15 @@ export default async function ThankYouPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="bg-white/[0.03] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Reveal>
-            <p className="text-sm font-semibold tracking-widest text-azure-700 uppercase">{t('While you wait', 'Dok čekate')}</p>
+            <p className="text-sm font-semibold tracking-widest text-accent uppercase">{t('While you wait', 'Dok čekate')}</p>
             <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-              <h2 className="max-w-2xl font-display text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">
+              <h2 className="max-w-2xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 {t('What our work brought other local businesses', 'Šta smo postigli za druge firme')}
               </h2>
-              <Link href={lp('/work')} className="inline-flex items-center gap-1 text-sm font-semibold text-azure-700 hover:underline">
+              <Link href={lp('/work')} className="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline">
                 {t('All case studies', 'Sve studije slučaja')} <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
@@ -163,13 +163,13 @@ export default async function ThankYouPage() {
         </div>
       </section>
 
-      <section className="border-t border-zinc-200/70 bg-zinc-50 py-16 sm:py-24">
+      <section className="border-t border-white/10 bg-white/[0.03] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Reveal>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               {t('Three short guides worth reading first', 'Tri kratka vodiča koja vredi pročitati')}
             </h2>
-            <p className="mt-3 max-w-2xl text-zinc-600">{t('They answer the questions we hear most on the first call.', 'Odgovaraju na pitanja koja najčešće čujemo na prvom razgovoru.')}</p>
+            <p className="mt-3 max-w-2xl text-white/60">{t('They answer the questions we hear most on the first call.', 'Odgovaraju na pitanja koja najčešće čujemo na prvom razgovoru.')}</p>
           </Reveal>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {guides.map((p, i) => (

@@ -43,7 +43,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
     <NewsletterCard tone="ask" title={tr('Unsubscribe?', 'Odjaviti se?')}>
       <p>
         {tr('Stop sending the WebTano newsletter to', 'Prestati sa slanjem WebTano newslettera na')}{' '}
-        <strong className="text-ink-950">{row.email}</strong>.
+        <strong className="text-white">{row.email}</strong>.
       </p>
       <form action={unsubscribeEmail}>
         <input type="hidden" name="t" value={t} />

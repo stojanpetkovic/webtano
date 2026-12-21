@@ -32,5 +32,5 @@ export async function livePricing(lang: Lang = 'en'): Promise<Pricing> {
   };
 }
 
-/** Pages that show prices, in both languages, refreshed whenever the price list changes (routes under app/(site)/[lang]). */
-export const PRICED_PATHS = ['/[lang]', '/[lang]/pricing'];
+/** Public pages that show prices, refreshed whenever the price list changes. None since the 2026-12 redesign: prices are quoted per project. */
+export const PRICED_PATHS: string[] = [];

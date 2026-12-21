@@ -345,7 +345,7 @@ function Toggle({ checked, onChange, label, disabled }: { checked: boolean; onCh
       disabled={disabled}
       onClick={() => onChange?.(!checked)}
       className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full transition disabled:cursor-not-allowed ${
-        checked ? 'bg-accent' : 'bg-zinc-300'
+        checked ? 'bg-accent' : 'bg-white/20'
       } ${disabled ? 'opacity-60' : ''}`}
     >
       <span className={`inline-block h-6 w-6 rounded-full bg-white shadow transition ${checked ? 'translate-x-[22px]' : 'translate-x-0.5'}`} />
@@ -430,7 +430,7 @@ function Preferences({
         aria-labelledby="cookie-prefs-title"
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[28px] bg-white p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-ink-950 shadow-float outline-none sm:rounded-3xl sm:pb-6"
+        className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[28px] bg-ink-900 p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-white shadow-float ring-1 ring-white/10 outline-none sm:rounded-3xl sm:pb-6"
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id="cookie-prefs-title" className="font-display text-xl font-bold">
@@ -440,31 +440,31 @@ function Preferences({
             type="button"
             onClick={onClose}
             aria-label={canClose ? t('Close', 'Zatvori') : t('Back', 'Nazad')}
-            className="-me-2 -mt-1 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-100 hover:text-ink-950"
+            className="-me-2 -mt-1 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-white/45 transition hover:bg-white/10 hover:text-white"
           >
             <span aria-hidden className="text-xl leading-none">×</span>
           </button>
         </div>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+        <p className="mt-2 text-sm leading-relaxed text-white/60">
           {t(
             'Choose what you allow. Nothing beyond necessary storage runs until you agree, and you can change this at any time from the footer. See the',
             'Izaberite šta dozvoljavate. Ništa osim neophodnog skladištenja ne radi dok se ne složite, a izbor možete promeniti bilo kada iz podnožja. Detalje potražite u',
           )}{' '}
-          <Link href={lp('/privacy#cookies')} className="font-medium text-ink-950 underline underline-offset-2" onClick={onClose}>
+          <Link href={lp('/privacy#cookies')} className="font-medium text-white underline underline-offset-2" onClick={onClose}>
             {t('privacy notice', 'obaveštenju o privatnosti')}
           </Link>
           {t(' for details.', '.')}
         </p>
-        <ul className="mt-5 divide-y divide-zinc-200 rounded-2xl bg-zinc-50 ring-1 ring-zinc-200">
+        <ul className="mt-5 divide-y divide-white/10 rounded-2xl bg-white/[0.03] ring-1 ring-white/10">
           {rows.map((r) => (
             <li key={r.key} className="flex gap-4 p-4">
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">{r.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-zinc-600">{r.text}</p>
-                {r.tools && <p className="mt-1.5 text-xs text-zinc-500">{t('Tools:', 'Alati:')} {r.tools}</p>}
+                <p className="mt-1 text-sm leading-relaxed text-white/60">{r.text}</p>
+                {r.tools && <p className="mt-1.5 text-xs text-white/45">{t('Tools:', 'Alati:')} {r.tools}</p>}
               </div>
               {r.key === 'necessary' ? (
-                <span className="shrink-0 pt-0.5 text-xs font-semibold text-zinc-500">{t('Always on', 'Uvek uključeni')}</span>
+                <span className="shrink-0 pt-0.5 text-xs font-semibold text-white/45">{t('Always on', 'Uvek uključeni')}</span>
               ) : (
                 <Toggle
                   label={r.title}
@@ -476,13 +476,13 @@ function Preferences({
           ))}
         </ul>
         <div className="mt-5 grid gap-2 sm:grid-cols-3">
-          <button type="button" onClick={() => onSave(NONE)} className={`${btn} bg-zinc-100 text-ink-950 hover:bg-zinc-200`}>
+          <button type="button" onClick={() => onSave(NONE)} className={`${btn} bg-white/10 text-white hover:bg-white/20`}>
             {t('Reject all', 'Odbij sve')}
           </button>
-          <button type="button" onClick={() => onSave(value)} className={`${btn} bg-zinc-100 text-ink-950 hover:bg-zinc-200`}>
+          <button type="button" onClick={() => onSave(value)} className={`${btn} bg-white/10 text-white hover:bg-white/20`}>
             {t('Save choices', 'Sačuvaj izbor')}
           </button>
-          <button type="button" onClick={() => onSave(ALL)} className={`${btn} bg-ink-950 text-white hover:bg-ink-800`}>
+          <button type="button" onClick={() => onSave(ALL)} className={`${btn} bg-accent text-ink-950 hover:bg-white`}>
             {t('Accept all', 'Prihvati sve')}
           </button>
         </div>

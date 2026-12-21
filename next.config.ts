@@ -18,6 +18,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // The December 2026 redesign keeps three pages: home, projects and contact.
+  async redirects() {
+    return [
+      { source: "/pricing", destination: "/contact", permanent: true },
+      { source: "/sr/pricing", destination: "/sr/contact", permanent: true },
+      { source: "/demo", destination: "/", permanent: true },
+      { source: "/sr/demo", destination: "/sr", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

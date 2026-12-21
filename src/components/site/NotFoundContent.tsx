@@ -6,10 +6,10 @@ const links = (t: T) => [
   { href: '/', label: t('Home', 'Početna'), text: t('Websites, SEO and Google Ads for small and local businesses.', 'Izrada sajtova, SEO i Google oglašavanje za male i lokalne firme.') },
   {
     href: '/work',
-    label: t('Case studies', 'Studije slučaja'),
+    label: t('Projects', 'Projekti'),
     text: t('Real results, from our clients’ own tracking.', 'Pravi rezultati, iz praćenja samih klijenata.'),
   },
-  { href: '/pricing', label: t('Pricing', 'Cene'), text: t('Flat monthly plans and fixed website prices.', 'Fiksni mesečni paketi i fiksne cene za sajtove.') },
+  { href: '/contact', label: t('Contact', 'Kontakt'), text: t('Tell us about your project.', 'Recite nam nešto o svom projektu.') },
   { href: '/blog', label: 'Blog', text: t('Guides on websites, SEO, Google Ads and call tracking.', 'Saveti o sajtovima, SEO-u, Google oglašavanju i praćenju poziva.') },
 ];
 

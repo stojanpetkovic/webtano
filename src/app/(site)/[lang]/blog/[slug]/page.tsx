@@ -155,11 +155,11 @@ export default async function PostPage({ params }: PageProps<'/[lang]/blog/[slug
         <div className="bg-paper relative flow-root">
           <div className="relative mx-auto -mt-32 max-w-6xl px-4 sm:-mt-40 sm:px-6">
             <Reveal as="figure" variant="scale">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-3xl bg-zinc-200 ring-1 ring-black/5 shadow-[0_2px_4px_rgb(10_14_30/0.05),0_24px_48px_-24px_rgb(10_14_30/0.35)]">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-3xl bg-white/10 ring-1 ring-black/5 shadow-[0_2px_4px_rgb(10_14_30/0.05),0_24px_48px_-24px_rgb(10_14_30/0.35)]">
                 <Image src={img.src} alt={img.alt} fill priority sizes="(min-width: 1152px) 72rem, 100vw" className="object-cover" />
               </div>
               {img.photographer && (
-                <figcaption className="mt-3 text-right text-xs text-zinc-500">
+                <figcaption className="mt-3 text-right text-xs text-white/45">
                   {t('Photo:', 'Foto:')}{' '}
                   <a href={img.photographerUrl || img.sourceUrl} target="_blank" rel="noopener nofollow" className="underline-offset-2 hover:underline">
                     {img.photographer}
@@ -174,13 +174,13 @@ export default async function PostPage({ params }: PageProps<'/[lang]/blog/[slug
 
             <div className="grid gap-12 pt-12 pb-20 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_18.5rem]">
               <div className="mx-auto w-full max-w-[44rem] min-w-0">
-                <section aria-labelledby="takeaways" className="rounded-2xl bg-white p-6 ring-1 ring-zinc-200/80 shadow-[0_1px_2px_rgb(10_14_30/0.04),0_8px_24px_-16px_rgb(10_14_30/0.10)] sm:p-7">
-                  <h2 id="takeaways" className="font-mono text-[11px] tracking-[0.14em] text-azure-700 uppercase">
+                <section aria-labelledby="takeaways" className="rounded-2xl bg-white/[0.03] p-6 ring-1 ring-white/10 shadow-[0_1px_2px_rgb(10_14_30/0.04),0_8px_24px_-16px_rgb(10_14_30/0.10)] sm:p-7">
+                  <h2 id="takeaways" className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
                     {t('Key takeaways', 'Ukratko')}
                   </h2>
                   <ul className="mt-4 space-y-3">
                     {post.takeaways.map((line) => (
-                      <li key={line} className="flex gap-3 leading-relaxed text-zinc-700">
+                      <li key={line} className="flex gap-3 leading-relaxed text-white/70">
                         <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink-950 text-accent" aria-hidden>
                           <Check className="h-3 w-3" strokeWidth={3} />
                         </span>
@@ -195,24 +195,24 @@ export default async function PostPage({ params }: PageProps<'/[lang]/blog/[slug
                 </div>
 
                 <section aria-labelledby="faq" className="mt-16">
-                  <h2 id="faq" className="scroll-mt-28 font-display text-[1.65rem] font-bold tracking-tight text-ink-950 sm:text-3xl">
+                  <h2 id="faq" className="scroll-mt-28 font-display text-[1.65rem] font-bold tracking-tight text-white sm:text-3xl">
                     {t('Frequently asked questions', 'Česta pitanja')}
                   </h2>
-                  <div className="mt-6 rounded-3xl bg-white px-5 ring-1 ring-zinc-200/80 sm:px-7">
+                  <div className="mt-6 rounded-3xl bg-white/[0.03] px-5 ring-1 ring-white/10 sm:px-7">
                     <FaqList items={post.faq} />
                   </div>
                 </section>
 
                 {post.sources && (
-                  <section aria-labelledby="sources" className="mt-12 border-t border-zinc-200 pt-8">
-                    <h2 id="sources" className="font-mono text-[11px] tracking-[0.14em] text-zinc-500 uppercase">
+                  <section aria-labelledby="sources" className="mt-12 border-t border-white/10 pt-8">
+                    <h2 id="sources" className="font-mono text-[11px] tracking-[0.14em] text-white/45 uppercase">
                       {t('Sources', 'Izvori')}
                     </h2>
                     <ul className="mt-4 space-y-2.5 text-sm">
                       {post.sources.map((s) => (
                         <li key={s.url}>
-                          <a href={s.url} target="_blank" rel="noopener" className="group inline-flex items-start gap-2 text-zinc-600 transition hover:text-azure-700">
-                            <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-400 group-hover:text-azure-700" aria-hidden />
+                          <a href={s.url} target="_blank" rel="noopener" className="group inline-flex items-start gap-2 text-white/60 transition hover:text-accent">
+                            <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/35 group-hover:text-accent" aria-hidden />
                             {s.label}
                           </a>
                         </li>
@@ -221,18 +221,18 @@ export default async function PostPage({ params }: PageProps<'/[lang]/blog/[slug
                   </section>
                 )}
 
-                <aside className="mt-12 flex flex-col gap-5 rounded-3xl bg-white p-6 ring-1 ring-zinc-200/80 sm:flex-row sm:items-center sm:p-7">
+                <aside className="mt-12 flex flex-col gap-5 rounded-3xl bg-white/[0.03] p-6 ring-1 ring-white/10 sm:flex-row sm:items-center sm:p-7">
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ink-950">
                     <Image src="/brand/webtano-mark.svg" alt="" width={30} height={30} className="h-[30px] w-[30px]" />
                   </span>
                   <div>
-                    <p className="font-display text-lg font-semibold text-ink-950">{t('Written by the WebTano team', 'Napisao WebTano tim')}</p>
-                    <p className="mt-1 text-[0.9375rem] leading-relaxed text-zinc-600">
+                    <p className="font-display text-lg font-semibold text-white">{t('Written by the WebTano team', 'Napisao WebTano tim')}</p>
+                    <p className="mt-1 text-[0.9375rem] leading-relaxed text-white/60">
                       {t(
                         'We design websites and run SEO and Google Ads for small and local businesses, and track every call and enquiry they bring in. See',
                         'Pravimo sajtove i vodimo SEO i Google oglašavanje za male i lokalne firme, i beležimo svaki poziv i upit koji donesu. Pogledajte',
                       )}{' '}
-                      <Link href={lp('/work')} className="font-medium text-azure-700 hover:underline">
+                      <Link href={lp('/work')} className="font-medium text-accent hover:underline">
                         {t('our work', 'naše radove')}
                       </Link>
                       .
@@ -251,10 +251,10 @@ export default async function PostPage({ params }: PageProps<'/[lang]/blog/[slug
                       {t('A free, honest look at your website, Google profile and ads.', 'Besplatna i iskrena analiza vašeg sajta, Google profila i oglasa.')}
                     </p>
                     <Link
-                      href={lp('/#hero-form')}
-                      className="group relative mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-accent-dark"
+                      href={lp('/contact')}
+                      className="group relative mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-dark"
                     >
-                      {t('Free website audit', 'Besplatna analiza sajta')}
+                      {t('Start a project', 'Započnimo projekat')}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                     </Link>
                   </div>
@@ -291,10 +291,10 @@ export default async function PostPage({ params }: PageProps<'/[lang]/blog/[slug
               </p>
             </div>
             <Link
-              href={lp('/#hero-form')}
-              className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-ink-950 shadow-glow transition hover:-translate-y-px hover:bg-accent-dark"
+              href={lp('/contact')}
+              className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-white shadow-glow transition hover:-translate-y-px hover:bg-accent-dark"
             >
-              {t('Get a free website audit', 'Zatražite besplatnu analizu')}
+              {t('Start a project', 'Započnimo projekat')}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
           </div>

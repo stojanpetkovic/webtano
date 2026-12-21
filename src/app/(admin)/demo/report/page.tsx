@@ -53,7 +53,7 @@ export default async function DemoReportPage({ searchParams }: Props) {
                 ? 'Primer izveštaja sa izmišljenim podacima. Promeni period, jezik ili budžet za oglase.'
                 : 'An example report with made-up data. Change the period, the language or the ad spend.'}
             </p>
-            <Link href="/#hero-form" className="inline-flex items-center gap-1 font-semibold text-[#01afe9] hover:underline">
+            <Link href="/contact" className="inline-flex items-center gap-1 font-semibold text-[#01afe9] hover:underline">
               {sr ? 'Želim ovo za svoj sajt' : 'Get this for your site'}
               <ArrowRight className="size-4" />
             </Link>

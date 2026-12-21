@@ -68,7 +68,7 @@ export default async function CasePage({ params }: PageProps<'/[lang]/work/[slug
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: t('Home', 'Početna'), item: `${site.url}${lp('/')}` },
-          { '@type': 'ListItem', position: 2, name: t('Case studies', 'Studije slučaja'), item: `${site.url}${lp('/work')}` },
+          { '@type': 'ListItem', position: 2, name: t('Projects', 'Projekti'), item: `${site.url}${lp('/work')}` },
           { '@type': 'ListItem', position: 3, name: item.client, item: url },
         ],
       },
@@ -83,7 +83,7 @@ export default async function CasePage({ params }: PageProps<'/[lang]/work/[slug
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           <Link href={lp('/work')} className="group inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-sm text-white/75 ring-1 ring-white/10 transition hover:bg-white/10 hover:text-white">
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" aria-hidden />
-            {t('All case studies', 'Sve studije slučaja')}
+            {t('All projects', 'Svi projekti')}
           </Link>
           <p className="mt-8 text-sm font-semibold tracking-widest text-accent uppercase">
             {item.sector} · {item.location}
@@ -105,12 +105,12 @@ export default async function CasePage({ params }: PageProps<'/[lang]/work/[slug
       </header>
 
       <div className="relative mx-auto -mt-16 max-w-6xl px-4 sm:px-6">
-        <Reveal variant="scale" className="overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-float">
-          <div className="flex items-center gap-1.5 border-b border-zinc-200 bg-zinc-50 px-4 py-2.5" aria-hidden>
-            <span className="h-2.5 w-2.5 rounded-full bg-zinc-300" />
-            <span className="h-2.5 w-2.5 rounded-full bg-zinc-300" />
-            <span className="h-2.5 w-2.5 rounded-full bg-zinc-300" />
-            <span className="ml-3 truncate rounded-md bg-white px-3 py-0.5 text-xs text-zinc-500 ring-1 ring-zinc-200">
+        <Reveal variant="scale" className="overflow-hidden rounded-3xl border border-white/10 bg-ink-900 shadow-float">
+          <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[0.03] px-4 py-2.5" aria-hidden>
+            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+            <span className="ml-3 truncate rounded-md bg-white/[0.03] px-3 py-0.5 text-xs text-white/45 ring-1 ring-white/10">
               {item.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
             </span>
           </div>
@@ -119,9 +119,9 @@ export default async function CasePage({ params }: PageProps<'/[lang]/work/[slug
 
         <dl className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[item.headline, ...item.stats].map((s, i) => (
-            <Reveal key={s.label} delay={i * 80} className="flex flex-col-reverse rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
-              <dt className="mt-1 text-sm text-zinc-600">{s.label}</dt>
-              <dd className="font-display text-3xl font-bold text-azure-700">
+            <Reveal key={s.label} delay={i * 80} className="flex flex-col-reverse rounded-2xl border border-white/10 bg-white/[0.03] p-5 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
+              <dt className="mt-1 text-sm text-white/60">{s.label}</dt>
+              <dd className="font-display text-3xl font-bold text-accent">
                 <CountUp value={s.value} />
               </dd>
             </Reveal>
@@ -132,32 +132,32 @@ export default async function CasePage({ params }: PageProps<'/[lang]/work/[slug
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.3fr_0.7fr]">
         <div className="space-y-12">
           <Reveal as="section">
-            <h2 className="font-display text-2xl font-bold text-ink-950">{t('The challenge', 'Izazov')}</h2>
-            <div className="mt-4 space-y-4 text-lg leading-relaxed text-zinc-700">
+            <h2 className="font-display text-2xl font-bold text-white">{t('The challenge', 'Izazov')}</h2>
+            <div className="mt-4 space-y-4 text-lg leading-relaxed text-white/70">
               {item.challenge.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
           </Reveal>
           <Reveal as="section">
-            <h2 className="font-display text-2xl font-bold text-ink-950">{t('What we did', 'Šta smo uradili')}</h2>
+            <h2 className="font-display text-2xl font-bold text-white">{t('What we did', 'Šta smo uradili')}</h2>
             <ul className="mt-5 -mx-3 space-y-2">
               {item.work.map((w) => (
-                <li key={w.title} className="flex gap-4 rounded-2xl border border-transparent p-3 transition hover:border-zinc-200 hover:bg-white hover:shadow-soft">
-                  <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-azure-700 text-accent shadow-soft">
+                <li key={w.title} className="flex gap-4 rounded-2xl border border-transparent p-3 transition hover:border-white/10 hover:bg-white/[0.03] hover:shadow-soft">
+                  <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent ring-1 ring-accent/30">
                     <Check className="h-4 w-4" aria-hidden />
                   </span>
                   <div>
-                    <h3 className="font-semibold text-ink-950">{w.title}</h3>
-                    <p className="mt-1 text-zinc-600">{w.text}</p>
+                    <h3 className="font-semibold text-white">{w.title}</h3>
+                    <p className="mt-1 text-white/60">{w.text}</p>
                   </div>
                 </li>
               ))}
             </ul>
           </Reveal>
           <Reveal as="section">
-            <h2 className="font-display text-2xl font-bold text-ink-950">{t('The result', 'Rezultat')}</h2>
-            <div className="mt-4 space-y-4 text-lg leading-relaxed text-zinc-700">
+            <h2 className="font-display text-2xl font-bold text-white">{t('The result', 'Rezultat')}</h2>
+            <div className="mt-4 space-y-4 text-lg leading-relaxed text-white/70">
               {item.outcome.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -166,13 +166,13 @@ export default async function CasePage({ params }: PageProps<'/[lang]/work/[slug
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-soft">
-            <h2 className="font-display text-lg font-bold text-ink-950">{t('Lighthouse, live site', 'Lighthouse, sajt uživo')}</h2>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-soft">
+            <h2 className="font-display text-lg font-bold text-white">{t('Lighthouse, live site', 'Lighthouse, sajt uživo')}</h2>
             <ul className="mt-4 grid grid-cols-2 gap-3">
               {lighthouse.map((l) => (
-                <li key={l.label} className="rounded-xl bg-azure-50 p-3 text-center">
-                  <span className="block font-display text-2xl font-bold text-azure-700">{l.value}</span>
-                  <span className="text-xs text-zinc-600">{l.label}</span>
+                <li key={l.label} className="rounded-xl bg-accent/10 p-3 text-center">
+                  <span className="block font-display text-2xl font-bold text-accent">{l.value}</span>
+                  <span className="text-xs text-white/60">{l.label}</span>
                 </li>
               ))}
             </ul>
@@ -181,20 +181,20 @@ export default async function CasePage({ params }: PageProps<'/[lang]/work/[slug
             href={item.url}
             target="_blank"
             rel="noopener"
-            className="flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-white p-5 font-semibold text-ink-950 shadow-soft transition hover:-translate-y-0.5 hover:border-azure-200 hover:shadow-lift"
+            className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-5 font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:border-white/10 hover:shadow-lift"
           >
             {t('Visit the live site', 'Posetite sajt')}
-            <ExternalLink className="h-4 w-4 text-azure-700" aria-hidden />
+            <ExternalLink className="h-4 w-4 text-accent" aria-hidden />
           </a>
           <div className="relative overflow-hidden rounded-2xl bg-ink-950 p-6 text-white shadow-lift">
             <div className="pointer-events-none absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent/20 blur-2xl" aria-hidden />
             <h2 className="font-display text-lg font-bold">{t('Want results like these?', 'Želite ovakve rezultate?')}</h2>
-            <p className="mt-2 text-sm text-white/75">{t('Start with a free audit of your current website.', 'Počnite besplatnom analizom vašeg sadašnjeg sajta.')}</p>
+            <p className="mt-2 text-sm text-white/75">{t('Tell us about your project. We reply within one business day.', 'Recite nam nešto o projektu. Odgovaramo za jedan radni dan.')}</p>
             <Link
-              href={lp('/#hero-form')}
-              className="relative mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink-950 shadow-glow transition hover:-translate-y-px hover:bg-accent-dark"
+              href={lp('/contact')}
+              className="relative mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-px hover:bg-accent-dark"
             >
-              {t('Free website audit', 'Besplatna analiza sajta')}
+              {t('Start a project', 'Započnimo projekat')}
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
@@ -202,26 +202,26 @@ export default async function CasePage({ params }: PageProps<'/[lang]/work/[slug
       </div>
 
       {gallery.length > 0 && (
-        <section className="bg-azure-50 py-16">
+        <section className="py-16">
           <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-2">
             {gallery.map((shot, i) => (
-              <Reveal as="figure" key={shot.src} delay={(i % 2) * 100} className="group overflow-hidden rounded-2xl border border-azure-100 bg-white shadow-soft transition hover:shadow-lift">
+              <Reveal as="figure" key={shot.src} delay={(i % 2) * 100} className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] shadow-soft transition hover:shadow-lift">
                 <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 768px) 34rem, 100vw" className="h-auto w-full" />
-                <figcaption className="p-4 text-sm text-zinc-600">{shot.alt}</figcaption>
+                <figcaption className="p-4 text-sm text-white/60">{shot.alt}</figcaption>
               </Reveal>
             ))}
           </div>
         </section>
       )}
 
-      <nav aria-label={t('Next case study', 'Sledeća studija slučaja')} className="bg-white py-14">
+      <nav aria-label={t('Next project', 'Sledeći projekat')} className="pb-24 pt-6">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <Link href={lp(`/work/${next.slug}`)} className="group flex items-center justify-between rounded-3xl border border-zinc-200/80 bg-white p-6 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-azure-200 hover:shadow-lift sm:p-8">
+          <Link href={lp(`/work/${next.slug}`)} className="group flex items-center justify-between rounded-3xl border border-white/10 bg-white/[0.03] p-6 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-white/10 hover:shadow-lift sm:p-8">
             <span>
-              <span className="text-sm text-zinc-500">{t('Next case study', 'Sledeća studija slučaja')}</span>
-              <span className="mt-1 block font-display text-2xl font-bold text-ink-950">{next.client}</span>
+              <span className="text-sm text-white/45">{t('Next project', 'Sledeći projekat')}</span>
+              <span className="mt-1 block font-display text-2xl font-bold text-white">{next.client}</span>
             </span>
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-azure-50 text-azure-700 ring-1 ring-azure-100 transition group-hover:bg-azure-700 group-hover:text-accent">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent ring-1 ring-white/10 transition group-hover:bg-accent group-hover:text-ink-950">
               <ArrowRight className="h-5 w-5 transition group-hover:translate-x-0.5" aria-hidden />
             </span>
           </Link>
