@@ -11,9 +11,10 @@ import { db } from '@/lib/admin/supabase';
 import { dailySeries, summarize, daysAgo } from '@/lib/admin/stats';
 import { aiOverview, sitesOverview, rate } from '@/lib/admin/analytics';
 import { ConversionTable } from '@/components/admin/ConversionTable';
+import { DashboardNotes } from '@/components/admin/crm/NoteCards';
 import { STATUS_LABELS } from '@/lib/admin/format';
 import type { Lead, Site } from '@/lib/admin/types';
-import type { Deal } from '@/lib/admin/crm/types';
+import type { Deal, Note } from '@/lib/admin/crm/types';
 import { syncDeals, webtanoSiteId } from '@/lib/admin/crm/data';
 import { money } from '@/lib/admin/crm/labels';
 import { AI_FOOTNOTE, channelLabel } from '@/lib/admin/channels';
@@ -37,12 +38,15 @@ export default async function DashboardPage() {
   let leadList = db().from('leads').select('*').eq('is_spam', false).gte('created_at', since).order('created_at', { ascending: false });
   if (webtanoId) leadList = leadList.neq('site_id', webtanoId);
   const todayKey = new Date().toISOString().slice(0, 10);
-  const [{ data: sitesData }, { data: leadsData }, { data: dealData }, { count: proposalsOut }, { data: taskData }] = await Promise.all([
+  const [{ data: sitesData }, { data: leadsData }, { data: dealData }, { count: proposalsOut }, { data: taskData }, notesRes, { data: projectNameData }] = await Promise.all([
     db().from('sites').select('*').order('name'),
     leadList,
     db().from('crm_deals').select('stage, value').eq('archived', false),
     db().from('crm_proposals').select('id', { count: 'exact', head: true }).eq('status', 'sent'),
     db().from('crm_tasks').select('due_date').neq('status', 'done').not('due_date', 'is', null).lte('due_date', todayKey),
+    // Without the notes table (SQL not run yet) the notes card stays hidden.
+    db().from('crm_notes').select('*').order('pinned', { ascending: false }).order('updated_at', { ascending: false }).limit(4),
+    db().from('crm_projects').select('id, name'),
   ]);
 
   // The client sites only: WebTano's own leads live in the CRM.
@@ -157,6 +161,13 @@ export default async function DashboardPage() {
           ))}
         </div>
       </section>
+
+      {!notesRes.error && (
+        <DashboardNotes
+          notes={(notesRes.data ?? []) as Note[]}
+          projectNames={new Map(((projectNameData ?? []) as { id: string; name: string }[]).map((p) => [p.id, p.name]))}
+        />
+      )}
 
       <div className="flex items-center gap-3 pt-2">
         <h2 className="text-[15px] font-semibold">{t('Client sites', 'Klijentski sajtovi')}</h2>

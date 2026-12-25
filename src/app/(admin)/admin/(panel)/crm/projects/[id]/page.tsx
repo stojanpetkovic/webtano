@@ -13,6 +13,7 @@ import { ConfirmSubmit } from '@/components/admin/ConfirmSubmit';
 import { ActivityFeed } from '@/components/admin/crm/ActivityFeed';
 import { ProjectForm } from '@/components/admin/crm/ProjectForm';
 import { TaskBoard } from '@/components/admin/crm/TaskBoard';
+import { ProjectNotes } from '@/components/admin/crm/NoteCards';
 import { deleteProject } from '../../actions';
 import { db } from '@/lib/admin/supabase';
 import { customerName } from '@/lib/admin/crm/labels';
@@ -20,7 +21,7 @@ import { PROJECT_STATUS, money } from '@/lib/admin/crm/labels';
 import { formatDate } from '@/lib/admin/format';
 import { toParams } from '@/lib/admin/params';
 import { getAdminI18n } from '@/lib/admin/i18n';
-import type { Activity, CustomerOption, Project, Task } from '@/lib/admin/crm/types';
+import type { Activity, CustomerOption, Note, Project, Task } from '@/lib/admin/crm/types';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
@@ -41,7 +42,7 @@ export default async function ProjectPage({
   if (!/^[0-9a-f-]{36}$/.test(id)) redirect('/admin/crm/projects');
   const { data: project } = await db().from('crm_projects').select('*').eq('id', id).maybeSingle<Project>();
   if (!project) redirect('/admin/crm/projects');
-  const [{ data: tasks }, { data: activity }, { data: customers }, settings, incomeRes, expenseRes, invoiceRes, emailRes] = await Promise.all([
+  const [{ data: tasks }, { data: activity }, { data: customers }, settings, incomeRes, expenseRes, invoiceRes, emailRes, notesRes] = await Promise.all([
     db().from('crm_tasks').select('*').eq('project_id', id).order('position'),
     db().from('crm_activity').select('*').eq('project_id', id).order('created_at', { ascending: false }),
     db().from('crm_customers').select('id, company, contact_name').order('contact_name'),
@@ -51,6 +52,8 @@ export default async function ProjectPage({
     db().from('fin_expenses').select('amount').eq('project_id', id),
     db().from('fin_invoices').select('*, fin_invoice_items(qty, unit_price)').eq('project_id', id).order('number', { ascending: false }),
     project.customer_id ? db().from('crm_customers').select('email').eq('id', project.customer_id).maybeSingle<{ email: string | null }>() : Promise.resolve({ data: null }),
+    // Notes may not exist yet either; then the card says which SQL to run.
+    db().from('crm_notes').select('*').eq('project_id', id).order('pinned', { ascending: false }).order('updated_at', { ascending: false }),
   ]);
   const finance = !incomeRes.error && !expenseRes.error && !invoiceRes.error;
   const earned = ((incomeRes.data ?? []) as Pick<Income, 'amount'>[]).reduce((n, r) => n + Number(r.amount), 0);
@@ -126,6 +129,7 @@ export default async function ProjectPage({
           <ActivityFeed items={(activity ?? []) as Activity[]} target={{ project_id: project.id, customer_id: project.customer_id ?? undefined }} />
         </div>
         <div className="min-w-0 space-y-4">
+          <ProjectNotes projectId={project.id} notes={(notesRes.data ?? []) as Note[]} missing={Boolean(notesRes.error)} />
           {finance && (
             <div className="card">
               <div className="card-header">

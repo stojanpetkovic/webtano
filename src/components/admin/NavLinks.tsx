@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { useT } from '@/components/i18n/LangProvider';
-import { CheckSquare, FileText, FolderKanban, Globe, Inbox, KanbanSquare, LayoutDashboard, MailPlus, Settings, Wallet, Tags, Users, Zap } from 'lucide-react';
+import { CheckSquare, FileText, FolderKanban, Globe, Inbox, KanbanSquare, LayoutDashboard, MailPlus, NotebookPen, Settings, Wallet, Tags, Users, Zap } from 'lucide-react';
 
 export function NavLinks({ newLeads, crmNew }: { newLeads: number; crmNew: number }) {
   const t = useT();
@@ -31,6 +31,7 @@ export function NavLinks({ newLeads, crmNew }: { newLeads: number; crmNew: numbe
         { href: '/admin/crm/items', label: t('Price list', 'Cenovnik'), icon: Tags, active: at('/admin/crm/items'), badge: 0 },
         { href: '/admin/crm/projects', label: t('Projects', 'Projekti'), icon: FolderKanban, active: at('/admin/crm/projects'), badge: 0 },
         { href: '/admin/crm/tasks', label: t('Tasks', 'Zadaci'), icon: CheckSquare, active: at('/admin/crm/tasks'), badge: 0 },
+        { href: '/admin/crm/notes', label: t('Notes', 'Beleške'), icon: NotebookPen, active: at('/admin/crm/notes'), badge: 0 },
         { href: '/admin/crm/automations', label: t('Automation', 'Automatizacija'), icon: Zap, active: at('/admin/crm/automations'), badge: 0 },
       ],
     },
