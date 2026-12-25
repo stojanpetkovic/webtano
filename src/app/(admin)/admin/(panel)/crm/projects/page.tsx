@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ServicePills } from '@/components/admin/crm/ServicePills';
-import { CalendarDays, Plus } from 'lucide-react';
+import { CalendarDays, NotebookPen, Plus } from 'lucide-react';
 import { PageHeading } from '@/components/admin/PageHeading';
 import { NewProject } from '@/components/admin/crm/NewProject';
 import { db } from '@/lib/admin/supabase';
@@ -23,7 +23,13 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   const { lang, t: tr } = await getAdminI18n();
   const query = toParams(await searchParams);
   const filter = query.get('status') ?? 'active';
-  const { data } = await db().from('crm_projects').select('*, crm_customers(company, contact_name), crm_tasks(status, due_date)').order('created_at', { ascending: false });
+  const [{ data }, { data: noteData }] = await Promise.all([
+    db().from('crm_projects').select('*, crm_customers(company, contact_name), crm_tasks(status, due_date)').order('created_at', { ascending: false }),
+    // Empty when the notes table is not there yet.
+    db().from('crm_notes').select('project_id').not('project_id', 'is', null),
+  ]);
+  const noteCount = new Map<string, number>();
+  for (const n of (noteData ?? []) as { project_id: string }[]) noteCount.set(n.project_id, (noteCount.get(n.project_id) ?? 0) + 1);
   const all = (data ?? []) as Row[];
   const activeKeys: ProjectStatus[] = ['not_started', 'in_progress', 'on_hold'];
   const rows = filter === 'all' ? all : filter === 'active' ? all.filter((p) => activeKeys.includes(p.status)) : all.filter((p) => p.status === filter);
@@ -90,6 +96,11 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
                     <CalendarDays className="size-3.5" /> {p.deadline ? formatDate(p.deadline, lang) : tr('No deadline', 'Bez roka')}
                   </span>
                   {overdue > 0 && <span className="rounded-md bg-rose-50 px-2 py-1 font-medium text-rose-700">{tr(`${overdue} overdue`, `${overdue} kasni`)}</span>}
+                  {(noteCount.get(p.id) ?? 0) > 0 && (
+                    <span className="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-1 text-zinc-600" title={tr('Notes', 'Beleške')}>
+                      <NotebookPen className="size-3.5" /> {noteCount.get(p.id)}
+                    </span>
+                  )}
                   {p.budget != null && <span className="ms-auto font-semibold text-ink tabular-nums">{money(Number(p.budget))}</span>}
                 </div>
               </article>

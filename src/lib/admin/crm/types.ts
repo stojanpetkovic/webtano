@@ -143,3 +143,17 @@ export interface CustomerSite {
   customer_id: string;
   created_at: string;
 }
+
+export type NoteColor = 'none' | 'sky' | 'amber' | 'emerald' | 'rose' | 'violet';
+
+/** A row of crm_notes: free text (light Markdown, checklists), optionally tied to a project. */
+export interface Note {
+  id: string;
+  project_id: string | null;
+  title: string;
+  body: string;
+  color: NoteColor;
+  pinned: boolean;
+  created_at: string;
+  updated_at: string;
+}
